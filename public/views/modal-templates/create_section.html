@@ -1,0 +1,33 @@
+<div class="xpage-content xcontainer-fluid">
+    <div class="xpanel">
+        <div>
+            <div class="xcol-md-10">
+                <div class="form-group">
+                    <label for="block-title">Section Title</label>
+                    <input type="text" ng-model="$ctrl.cardData.mscope.section_title" class="form-control" id="block-title">
+                    <label for="content-type">Content Type</label>
+                    <select class="form-control" name="content-type" ng-model="$ctrl.cardData.mscope.content_type" id="content-type">
+                        <option value="">---Please Select---</option>
+                        <option value="[[content_type]]" ng-repeat="content_type in $ctrl.cardData.mscope.content_types">[[content_type]]</option>
+                    </select>
+                    <label for="block-desc">Content</label>
+                    <textarea type="text" ng-model="$ctrl.cardData.mscope.section_content" class="form-control" id="block-desc"></textarea>
+                    <label for="layout-type">Layout Type</label>
+                    <select class="form-control" id="layout-type" ng-model="$ctrl.cardData.mscope.section_type" name="content-list">
+                        <option value="">---Please Select---</option>
+                        <option value="[[section_type]]" ng-repeat="section_type in $ctrl.cardData.mscope.section_types">[[section_type]]</option>
+                    </select>
+                    <label for="section-position">Section Position</label>
+                    <input type="text" ng-model="$ctrl.cardData.mscope.position" class="form-control" id="section-position">
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" ng-true-value="'active'" ng-false-value="'inactive'" ng-model="$ctrl.cardData.mscope.is_active" class="form-check-input">
+                        Activate Section
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

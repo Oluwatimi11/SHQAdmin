@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: shqadmin-redis
+  labels:
+    app: shqadmin-redis
+spec:
+  ports:
+    - port: 6379
+  selector:
+    app: shqadmin-redis
+    tier: redis
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shqadmin-redis
+  labels:
+    app: shqadmin-redis
+spec:
+  selector:
+    matchLabels:
+      app: shqadmin-redis
+      tier: redis
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: shqadmin-redis
+        tier: redis
+    spec:
+      containers:
+      - image: redis:3.2
+        name: redis
+        command: ["redis-server", "--appendonly", "yes"]
+        ports:
+        - containerPort: 6379
+          name: redis

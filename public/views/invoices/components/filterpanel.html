@@ -1,0 +1,132 @@
+
+<div class="row row-lg">
+    <div class="col-md-12 margin-bottom-15">
+        <label class="form-inline margin-top-8 margin-right-20"><h5>Filters</h5></label>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Store ID:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Store ID</li>
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.merchant_id" class="form-control" placeholder="Store ID"></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Store Name:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Store name</li>
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.shop_name" class="form-control" placeholder="Store Name"></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Date Created:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li class="input-daterange" >
+                    <div class="input-group">
+                        <input shq-calendar ng-model="$ctrl.queryComposition.date_to_invoice['from']" type="text" class="form-control" placeholder="From:" name="start">
+                    </div>
+                    <div class="input-group">
+                        <input shq-calendar ng-model="$ctrl.queryComposition.date_to_invoice['to']"  type="text" class="form-control" placeholder="To:" name="end">
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Payment Date:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li class="input-daterange">
+                    <div class="input-group">
+                        <input shq-calendar ng-model="$ctrl.queryComposition.payment_date['from']" type="text" class="form-control" placeholder="From:" name="start">
+                    </div>
+                    <div class="input-group">
+                        <input shq-calendar ng-model="$ctrl.queryComposition.payment_date['to']"  type="text" class="form-control" placeholder="To:" name="end">
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group " role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Email:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Merchant Email: </li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.email" type="text" class="form-control" placeholder="eg temi@gmail.com"></li>
+            </ul>
+        </div>
+        <div class="btn-group hide" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Store ID:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Store ID:</li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.firstname" type="text" class="form-control" placeholder="eg Adelola Musa"></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Invoice Ref:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Invoice Ref:</li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.reference" type="text" class="form-control" placeholder="eg 2481"></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Created By:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Creator's Email:</li>
+                <li role="presentation"><input ng-init="$ctrl.queryComposition.officer_email=vm.currentUser" ng-model="$ctrl.queryComposition.officer_email" type="text" class="form-control" placeholder="john.doe@konga.com"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Status: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['2']" ng-true-value="1" ng-false-value="0" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-warning">INVOICED</span>
+                </li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['3']" ng-true-value="1" ng-false-value="0" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-success">PAID</span>
+                </li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['4']" ng-true-value="1" ng-false-value="0" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-danger">OVERDUE</span>
+                </li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['1']" ng-true-value="1" ng-false-value="0" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-default">CANCELLED</span>
+                </li>
+            </ul>
+        </div>
+        <div class="btn btn btn-outline btn-primary" ng-click="$ctrl.resetFilters()">
+            <i class="icon fa-remove"></i>
+            Clear Filters
+        </div>
+        <div class="btn  btn-primary" ng-click="$ctrl.applyFilter()">
+            <i class="icon fa-check"></i>
+            Apply Filters
+        </div>
+    </div>
+</div>

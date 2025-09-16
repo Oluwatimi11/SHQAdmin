@@ -1,0 +1,31 @@
+<div class="alert alert-danger alert-dismissible"  role="alert" ng-if="$ctrl.cardData.mscope.error != ''"> <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+</button>[[$ctrl.cardData.mscope.error]]
+</div>
+
+<div class="form-group">
+    <label for="">
+        First Name:
+    </label>
+    <input type="text" class="form-control" ng-model="$ctrl.cardData.mscope.officer.first_name"  placeholder="First Name" value="[[$ctrl.cardData.mscope.officer.first_name]]" required>
+</div>
+<div class="form-group">
+    <label for="">
+        Last Name:
+    </label>
+    <input type="text" class="form-control" ng-model="$ctrl.cardData.mscope.officer.last_name"  placeholder="Last Name" value="[[$ctrl.cardData.mscope.officer.last_name]]" required>
+</div>
+<div class="form-group">
+    <label for="">
+        Konga Email
+    </label>
+    <input type="text" class="form-control" ng-model="$ctrl.cardData.mscope.officer.email" placeholder="joe@konga.com"  value="[[$ctrl.cardData.mscope.officer.email]]" required>
+</div>
+
+<div class="form-group">
+    <label>
+        <input ng-model="$ctrl.cardData.mscope.officer.is_active"  ng-true-value="'1'" ng-false-value="'0'" value="[[$ctrl.cardData.mscope.officer.is_active]]"  type="checkbox" >
+        &nbsp; Active
+    </label>
+</div>
+

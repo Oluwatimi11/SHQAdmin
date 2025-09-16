@@ -1,0 +1,37 @@
+<span ng-controller="WarehouseController as vm">
+
+<div ng-include="'/views/warehouse/warehouse-sidenav.html'" class="page-aside"></div>
+<div class="page-main" >
+
+
+    <div class="page-header">
+        <h1 ng-if="vm.batch_type == 'products'" class="page-title font-size-26 font-weight-100">Warehouse Products</h1>
+        <h1 ng-if="vm.batch_type == 'inbound'" class="page-title font-size-26 font-weight-100">Warehouse Inbound</h1>
+        <h1 ng-if="vm.batch_type == 'outbound'" class="page-title font-size-26 font-weight-100">Warehouse Outbound</h1>
+    </div>
+    <div class="page-content">
+
+        <div class="panel">
+            <div class="panel-body ">
+                <!-- filter -->
+                <warehouse-product-filter  ng-if="vm.batch_type == 'products'" query="vm.query" on-filter-click="vm.onProductFilterClick(data)"></warehouse-product-filter>
+                <warehouse-batch-filter type="vm.batch_type"  ng-if="vm.batch_type != 'products'" query="vm.query" on-filter-click="vm.onConsignmentFilterClick(data)"></warehouse-batch-filter>
+                <!-- table -->
+                <div class="row row-lg">
+                    <div class="col-md-12">
+
+                        <span ng-if="vm.batch_type == 'products'" ng-include="'/views/warehouse/products.html'"></span>
+                        <span ng-if="vm.batch_type == 'inbound'" ng-include="'/views/warehouse/inbound.html'"></span>
+                        <span ng-if="vm.batch_type == 'outbound'" ng-include="'/views/warehouse/outbound.html'"></span>
+                    </div>
+                    <div class="clearfix visible-md-block visible-lg-block"></div>
+                </div>
+                <!--pagination2 -->
+            </div>
+        </div>
+    </div>
+</div>
+
+</span>
+
+

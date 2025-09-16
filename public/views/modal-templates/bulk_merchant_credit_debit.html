@@ -1,0 +1,88 @@
+<div >
+    <span class="hide" style="display:none" id="upload_hook"></span>
+    <div ng-if="$ctrl.cardData.mscope.bulkCreditDebitData == null" csv-uploader  on-ready="$ctrl.cardData.mscope.onCSVReady(data, errors)" style="width: 100%; height: 100px; cursor: pointer; background-color: #f7f7f7; border: dotted #e9e9e9; margin-bottom: 7px; text-align: center;padding-top: 50px">
+        <span>Click to Select File | Drag and Drop File here</span>
+    </div>
+    <div ng-if="$ctrl.cardData.mscope.bulkCreditDebitData != null" class="well well-md">
+        <span>This file contains [[$ctrl.cardData.mscope.bulkCreditDebitData.data.length]] record(s)</span>
+    </div>
+    <div style="border-bottom: 1px solid #e9e9e9; max-height: 300px;overflow: auto;" ng-if="$ctrl.cardData.mscope.bulkCreditDebitData != null && $ctrl.cardData.mscope.bulkCreditDebitData.errors.length == 0">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Merchant ID</th>
+                <th>Amount (N)</th>
+                <th>Reference</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="item in $ctrl.cardData.mscope.bulkCreditDebitData.data track by $index">
+                <td>[[$index + 1]]</td>
+                <td>[[item.merchant_id]]</td>
+                <td>[[item.amount | number:2]]</td>
+                <td>[[item.reference]]</td>
+            </tr>
+            </tbody>
+
+        </table>
+        <table ng-if="$ctrl.cardData.mscope.bulkCreditDebitErrors.length > 0" class="table table-bordered">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Merchant ID</th>
+                <th>Message</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="error_item in $ctrl.cardData.mscope.bulkCreditDebitErrors track by $index">
+                <td>[[$index + 1]]</td>
+                <td>[[error_item.merchant_id]]</td>
+                <td>[[error_item.message]]</td>
+                <td>[[error_item.status]]</td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+    <div style="border-bottom: 1px solid #e9e9e9; max-height: 300px;overflow: auto;" ng-if="$ctrl.cardData.mscope.bulkCreditDebitErrors.length > 0">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Merchant ID</th>
+                <th>Message</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="error_item in $ctrl.cardData.mscope.bulkCreditDebitErrors track by $index">
+                <td>[[$index + 1]]</td>
+                <td>[[error_item.merchant_id]]</td>
+                <td>[[error_item.message]]</td>
+                <td>[[error_item.status]]</td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+    <br>
+    <div class="form-group">
+        <label for="">
+            Action Type
+        </label>
+        <select ng-init="$ctrl.cardData.selectedAction = ''" ng-model="$ctrl.cardData.selectedAction" name="reason" class="form-control" id="">
+            <option value="">Select Action ....</option>
+            <option value="credit">Credit</option>
+            <option value="debit">Debit</option>
+            <option value="invoice">Invoice</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="">
+            Send notifications to these merchants
+            <input ng-true-value="1" ng-false-value="0" type="checkbox" ng-model="$ctrl.cardData.sendNotification" value="0">
+        </label>
+    </div>
+</div>

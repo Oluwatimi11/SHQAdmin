@@ -1,0 +1,179 @@
+<span ng-controller="WalletController as walletCtrl">
+<div ng-include="'/views/stores/store-sidenav.html'" class="page-aside" ng-controller="WalletController as storeDetailCtrl"></div>
+<div class="page-main" ng-show="walletCtrl.Store.shop_name != null">
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left"> <h1 class="page-title "> [[walletCtrl.Store.shop_name]]
+        </h1></span>
+        <span class="pull-left store-status">
+            Status: <strong>
+            <span ng-if="walletCtrl.Store.status==0">Closed</span>
+            <span ng-if="walletCtrl.Store.status==1">Open</span>
+            <span ng-if="walletCtrl.Store.status==2">Suspended</span>
+            <span ng-if="walletCtrl.Store.status==3">Vacation</span>
+            </strong> | Date Created: <strong>[[walletCtrl.Store.registered_at]] <!--(2 years ago)-->
+        </strong> | ID: <strong>[[walletCtrl.Store.merchant_id]]</strong> &nbsp;&nbsp;
+            <input ng-model="walletCtrl.payoutStatus" type="checkbox" ng-true-value="1" ng-false-value="0" ng-click="walletCtrl.showUnBlockPayoutModal()"  ng-if="walletCtrl.payoutStatus==1 && walletCtrl.settings_id==8" ng-checked="true" ng-show="true" />&nbsp;
+            <input  type="checkbox" ng-true-value="1" ng-false-value="0" ng-if="walletCtrl.payoutStatus!=1 && walletCtrl.settings_id!=8" ng-checked="false" ng-show="true" ng-click="walletCtrl.showMerchantBlockPayoutModal()" />
+            <label class="label label-info">Block Payout</label>&nbsp;&nbsp;<label ng-if="walletCtrl.settings_id==8 && walletCtrl.payoutStatus==1" class="label label-danger">Blocked</label></span>
+
+        <div class="example example-buttons" style="margin-bottom: 0; margin-top: 0">
+            <div class="btn-group pull-right " ng-show="walletCtrl.isFinanceEnabled" role="group">
+                <button type="button" class="btn btn-success dropdown-toggle" id="" data-toggle="dropdown"
+                        aria-expanded="false">
+                    Credit/Debit Merchant
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="" role="menu">
+                    <li role="presentation"><a ng-click="walletCtrl.showCreditModal('credit')"  href="#" role="menuitem">Credit Merchant</a></li>
+                    <li role="presentation"><a ng-click="walletCtrl.showCreditModal('debit')" href="#" role="menuitem">Debit Merchant</a></li>
+                </ul>
+            </div>
+
+            <!--<div class="btn-group pull-right " role="group">
+                <button type="button" class="btn btn-outline btn-primary dropdown-toggle" id="" data-toggle="dropdown"
+                        aria-expanded="false">
+                    View Store
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="exampleIconDropdown2" role="menu">
+                    <li role="presentation"><a target="_blank" href="//konga.com/[[walletCtrl.Store.shop_url]]"
+                                               role="menuitem">View On Konga.com</a></li>
+                    <li role="presentation"><a href="javascript:void(0)"
+                                               role="menuitem">View as Store Admin (SHQ)</a></li>
+                </ul>
+            </div>-->
+        </div>
+    </div>
+    <div class="page-content">
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h3 class="panel-title">Account Summary </h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <h4>Wallet Balance</h4>
+                        <span>[[ walletCtrl.wallet_summary.balance ]]</span>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>Invoice Value</h4>
+                        <span>[[ walletCtrl.total_outstanding ]]</span>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>Invoices</h4>
+                        <span>[[ walletCtrl.invoice_count ]]</span>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>Escrow Balance</h4>
+                        <span>[[ walletCtrl.wallet_summary.escrow_balance ]]</span>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>Payout Threshold</h4>
+                        <span>[[ walletCtrl.merchant_threshold | currency:'N':2]]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+        <div class="panel-body container-fluid">
+            <!--<store-filter query="" on-filter-click="walletCtrl.onFilterClick(data)"></store-filter>-->
+            <!-- Paginations-->
+            <div class="row row-lg ">
+                <div class="col-sm-3">
+                    <div class="margin-top-25 dataTables_info" id="DataTables_Table_0_info" role="status" aria-live="polite">Showing [[walletCtrl.pagination.paging.next == 1?walletCtrl.pagination.paging.next:((walletCtrl.pagination.paging.next - 1)* walletCtrl.pagination.count) + 1]]
+                        to [[walletCtrl.pagination.paging.next != null ? (walletCtrl.pagination.count * walletCtrl.pagination.paging.next) : walletCtrl.pagination.count]] of [[walletCtrl.pagination.total_count | number]] [[walletCtrl.pagination.total_count > 1?'entries':'entry']]
+                    </div>
+                </div>
+                <div class="col-sm-9">
+                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate">
+                        <ul class="pagination pull-right">
+                            <li ng-class="{'disabled': walletCtrl.pagination.paging.prev == null, 'enabled': walletCtrl.pagination.paging.prev != null}" class="paginate_button previous" id="DataTables_Table_0_previous">
+                                <a ng-click="walletCtrl.nextPage(walletCtrl.pagination.paging.prev)" href="#"
+                                   aria-controls="DataTables_Table_0"
+                                   data-dt-idx="0"
+                                   tabindex="0">
+                                    <i class="icon wb-chevron-left-mini"></i></a></li>
+
+                            <li ng-class="{'disabled': walletCtrl.pagination.paging.next == null, 'enabled': walletCtrl.pagination.paging.next != null}" class="paginate_button " id="DataTables_Table_0_next">
+                                <a ng-click="walletCtrl.nextPage(walletCtrl.pagination.paging.next)" href="#"
+                                   aria-controls="DataTables_Table_0"
+                                   data-dt-idx="6"
+                                   tabindex="0"><i
+                                        class="icon wb-chevron-right-mini"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- table -->
+            <div class="row row-lg">
+                <div class="col-md-12">
+
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>New Balance</th>
+                                <th>Performed By</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="wallet_history in walletCtrl.wallet_history">
+                                <td>[[wallet_history.reference]]</td>
+                                <td><a href="/stores/[[wallet_history.wallet_id]]">[[wallet_history.created_at]]</a></td>
+                                <td>[[wallet_history.amount]]</td>
+                                <td>[[wallet_history.balance]]</td>
+                                <td>[[wallet_history.officer.email]]</td>
+                                <td>
+                                    <span ng-if="wallet_history.is_credit == '0'" class="label label-danger">Debit</span>
+                                    <span ng-if="wallet_history.is_credit == '1'" class="label label-success">Credit</span>
+                                </td>
+                            </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="clearfix visible-md-block visible-lg-block"></div>
+            </div>
+
+            <!--pagination2 -->
+            <div class="row row-lg ">
+                <div class="col-sm-3">
+                    <div class="margin-top-25 dataTables_info" id="DataTables_Table_0_info" role="status" aria-live="polite">Showing [[walletCtrl.pagination.paging.next == 1?walletCtrl.pagination.paging.next:((walletCtrl.pagination.paging.next - 1)* walletCtrl.pagination.count) + 1]]
+                        to [[walletCtrl.pagination.paging.next != null ? (walletCtrl.pagination.count * walletCtrl.pagination.paging.next) : walletCtrl.pagination.count]] of [[walletCtrl.pagination.total_count | number]] [[walletCtrl.pagination.total_count > 1?'entries':'entry']]
+                    </div>
+                </div>
+                <div class="col-sm-9">
+                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate">
+                        <ul class="pagination pull-right">
+                            <li ng-class="{'disabled': walletCtrl.pagination.paging.prev == null, 'enabled': walletCtrl.pagination.paging.prev != null}" class="paginate_button previous" id="DataTables_Table_0_previous">
+                                <a ng-click="walletCtrl.nextPage(walletCtrl.pagination.paging.prev)" href="#"
+                                   aria-controls="DataTables_Table_0"
+                                   data-dt-idx="0"
+                                   tabindex="0">
+                                    <i class="icon wb-chevron-left-mini"></i></a></li>
+
+                            <li ng-class="{'disabled': walletCtrl.pagination.paging.next == null, 'enabled': walletCtrl.pagination.paging.next != null}" class="paginate_button " id="DataTables_Table_0_next">
+                                <a ng-click="walletCtrl.nextPage(walletCtrl.pagination.paging.next)" href="#"
+                                   aria-controls="DataTables_Table_0"
+                                   data-dt-idx="6"
+                                   tabindex="0"><i
+                                        class="icon wb-chevron-right-mini"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+</div>
+    </div>
+</span>

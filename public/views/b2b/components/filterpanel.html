@@ -1,0 +1,98 @@
+<div class="row row-lg">
+    <div class="col-md-12 margin-bottom-15  ">
+        <label class="form-inline margin-top-8 margin-right-20"><h5>Filters</h5></label>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Status: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">
+                    <input type="checkbox" ng-model="$ctrl.queryComposition.order_state['accepted']" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-success">New</span></li>
+                <li role="presentation">
+                    <input type="checkbox" ng-model="$ctrl.queryComposition.order_state['cancelled']" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-danger">Cancelled</span>
+                </li>
+                <li role="presentation">
+                    <input type="checkbox" ng-model="$ctrl.queryComposition.order_state['delivered']" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-warning">Delivered</span>
+                </li>
+                <li role="presentation">
+                    <input type="checkbox" ng-model="$ctrl.queryComposition.order_state['shipped']" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-primary">Shipped</span>
+                </li>
+                <li role="presentation">
+                    <input type="checkbox" ng-model="$ctrl.queryComposition.order_state['arbitration']" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-danger">Arbitration</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Order No.: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li  role="presentation">
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.commercial_id" type="text" class="form-control" placeholder="eg F0198399822" >
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Customer: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.firstname" class="form-control" placeholder="eg Musa Ngo"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Date: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Start and End Dates</li>
+                <li class="input-daterange" data-plugin="datepicker">
+                    <div class="input-group">
+                        <input type="text" ng-model="$ctrl.queryComposition.date_start" class="form-control" placeholder="From:" name="start">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" ng-model="$ctrl.queryComposition.date_end" class="form-control" placeholder="To:" name="end">
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Price: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Min:</li>
+                <li role="presentation"><input type="text" class="form-control" ng-model="$ctrl.queryComposition.min_price" placeholder="eg 3,000"></li>
+                <li role="presentation">Max:</li>
+                <li role="presentation"><input type="text" class="form-control" ng-model="$ctrl.queryComposition.max_price" placeholder="eg 15,000"></li>
+            </ul>
+        </div>
+
+        <div class="btn btn btn-outline btn-primary" ng-click="$ctrl.resetFilters()">
+            <i class="icon fa-remove"></i>
+            Clear Filters
+        </div>
+        <div class="btn  btn-primary" ng-click="$ctrl.applyFilter()">
+            <i class="icon fa-check"></i>
+            Apply Filters
+        </div>
+        <div class="divider"><br></div>
+    </div>
+
+</div>

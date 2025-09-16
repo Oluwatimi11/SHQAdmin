@@ -1,0 +1,68 @@
+<div ng-include="'/views/inventory/inventory-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-controller="InventoryController as vm">
+
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Stock</h1>
+        </span>
+    </div>
+
+    <div class="page-content">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="">Threshold Group</label>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <select class="form-control" id="" ng-model="vm.selected_group_id" ng-change="vm.groupSelectionChange()">
+                                    <option ng-repeat="group in vm.groups" value="[[group.id]]">[[group.name]]</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="pull-left">
+                                    <button ng-click="vm.addProducts()" class="btn btn-primary">Add Products</button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <pagination total-record="vm.stock_pagination.total_count" no-of-cells="10" on-change-page-size="vm.changeStockPageSize(count)" on-pagination-click="vm.nextStockPage(page)" ng-if="vm.stock_pagination.total_count"></pagination>
+                </div>
+                <br>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-danger" ng-if="vm.check_products_length > 0"  ng-click="vm.deleteMultipleProducts()">Delete checked</button>
+                </div>
+                <div class="row">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th class="text-center">
+                                <input ng-true-value="1" ng-false-value="0" ng-model="vm.all_products_checked" type="checkbox">
+                            </th>
+                            <th class="text-center">#</th>
+                            <th style="width: 45%">Product Name</th>
+                            <th class="text-center">Product ID</th>
+                            <th class="text-center">SKU</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr ng-repeat="product in vm.selected_group_products track by $index">
+                            <td class="text-center">
+                                <label><input ng-model="vm.checkedProducts[product.product_id]" ng-true-value="1" ng-false-value="0" type="checkbox"></label>
+                            </td>
+                            <td class="text-center">[[$index + 1]]</td>
+                            <td><a ng-href="/products/detail/[[product.product_id]]" target="_blank">[[product.product.name]]</a></td>
+                            <td class="text-center">[[product.product_id]]</td>
+                            <td class="text-center">[[product.product.sku]]</td>
+                            <td class="text-center"><i style="cursor: pointer" class="fa fa-times" ng-click="vm.deleteProduct(product)"></i></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

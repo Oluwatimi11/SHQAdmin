@@ -1,0 +1,11 @@
+version: '3'
+services:
+  admin_redis:
+      image: redis
+      ports:
+          - "6379"
+      networks:
+           - main-network
+networks:
+  main-network:
+    external: false

@@ -1,0 +1,7 @@
+<div class="panel">
+    <!--<input ng-model="searchText" type="text" placeholder="Filter List" class="form-control">-->
+    <select ng-model="$ctrl.cardData.mscope.selected_officer"  class="form-control" name="officer-list">
+        <option value="">---Please Select---</option>
+        <option value="[[officer.id]]" ng-repeat="officer in $ctrl.cardData.mscope.officers | orderBy : 'last_name'">[[officer.last_name + " " + officer.first_name]]</option>
+    </select>
+</div>

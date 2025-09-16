@@ -1,0 +1,23 @@
+<div class="modal fade modal-fade-in-scale-up in" id="exampleNiftyFadeScale" aria-hidden="true" aria-labelledby="exampleModalTitle" role="dialog" tabindex="-1" style="display: block; padding-right: 15px;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button ng-click="$ctrl.closeModal()"  type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title">[[$ctrl.cardData.title]]</h4>
+            </div>
+            <div id="modal_body" class="modal-body">
+                <p>One fine body…</p>
+            </div>
+            <div class="modal-footer" id="">
+                <button ng-if="$ctrl.showDefaultButtons" ng-click="$ctrl.closeModal()" type="button" class="btn btn-default margin-0" data-dismiss="modal">Close</button>
+                <span id="buttons_holder">
+
+                </span>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade in"></div>

@@ -1,0 +1,27 @@
+<div ng-if="$ctrl.cardData.update_type=='decline'">Please Select a reason for Declining</div>
+<div ng-if="$ctrl.cardData.update_type=='cancel'">Please Select a reason for Cancellation</div>
+<div ng-if="$ctrl.cardData.mscope.update_reason_required">Please select update reason</div>
+<div class="form-group">
+    <label for="">
+        <b>Reason</b>
+    </label>
+    <div ng-init= "$ctrl.cardData.mscope.cancel_reasons = {'Items Not in Acceptable Condition': false,
+                 'Wrong Product Description': false,
+                 'Failed QA': false,
+                 'Quantity Mismatch': false};
+
+                 $ctrl.cardData.mscope.decline_reasons = {'Invalid Products' : false,
+                 'Insufficient Quantity': false, 'Below Warehouse Requirements': false}">
+
+    </div>
+
+    <div ng-if="$ctrl.cardData.update_type=='decline'"  class="form-control" ng-repeat="(option,enabled) in $ctrl.cardData.mscope.decline_reasons">
+
+        <input  type="checkbox" ng-model="$ctrl.cardData.mscope.decline_reasons[option]"/> [[option]]<br>
+    </div>
+
+    <div ng-if="$ctrl.cardData.update_type=='cancel'"  class="form-control" ng-repeat="(option,enabled) in $ctrl.cardData.mscope.cancel_reasons">
+
+        <input  type="checkbox" ng-model="$ctrl.cardData.mscope.cancel_reasons[option]"/> [[option]]<br>
+    </div>
+</div>

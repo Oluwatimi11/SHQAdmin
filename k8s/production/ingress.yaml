@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shqadmin
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  tls:
+  - secretName:  igbimo-tls
+  defaultBackend:
+    service:
+      name: shqadmin
+      port:
+        number: 80
+  rules:
+  - host: shqadmin.igbimo.com
+    http:
+      paths:
+      - path: /
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: shqadmin
+            port:
+              number: 80

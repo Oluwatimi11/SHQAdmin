@@ -1,0 +1,76 @@
+<div ng-include="'/views/management/management-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-controller="userController as userCtrl" >
+    <div class="page-header ">
+        <h1 class="page-title font-size-26 font-weight-100">User Account Management</h1>
+
+        <suggestive-search applicable-filters="userCtrl.suggestiveFilterKeys" query="userCtrl.query" on-enter-hit="userCtrl.handleFilterClick(data, true)"></suggestive-search>
+        <div class="clearfix"></div>
+    </div>
+    <div class="page-content container-fluid">
+        <div class="panel">
+            <div class="panel-body container-fluid">
+                <div class="row">
+                    <div class="btn-group margin-right-10 pull-right"  role="group">
+                        <button type="button" class="btn btn-info" ng-click="userCtrl.openNewOfficeModal('new')">Create New Officer</button>
+                    </div>
+                </div>
+
+                <officer-filter query="" on-filter-click="userCtrl.onFilterClick(data)"></officer-filter>
+                <pagination total-record="userCtrl.pagination.total_count" no-of-cells="10" on-change-page-size="userCtrl.changePageSize(count)"  on-pagination-click="userCtrl.nextPage(page)" ng-if="userCtrl.pagination.total_count"></pagination>
+
+                <!-- table -->
+                <div class="row row-lg">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped">
+                                <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Officer ID</th>
+                                    <th>Officer Name - First Name & Last Name</th>
+                                    <th>Email</th>
+                                    <th>Last Login</th>
+                                    <th>Status</th>
+                                    <th>Edit Action</th>
+                                    <th>Role Action</th>
+                                    <th>Permission Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="officer in userCtrl.officers">
+                                    <td>
+                                        <label>
+                                            <input type="checkbox">
+                                        </label>
+                                    </td>
+                                    <td>[[officer.id]]</td>
+                                    <td><a >[[officer.first_name]] [[officer.last_name]]</a></td>
+                                    <td>[[officer.email]]</td>
+                                    <td>[[officer.last_login]]</td>
+                                    <td>
+                                        <span ng-if="officer.is_active == '0'" class="label label-danger">Inactive</span>
+                                        <span ng-if="officer.is_active == '1'" class="label label-success">Active</span>
+                                    </td>
+                                    <td>
+                                        <a  ng-click="userCtrl.openNewOfficeModal('edit', officer)" href="#">Edit</a>
+                                    </td>
+                                    <td>
+                                        <a  ng-click="userCtrl.openRoles(officer)" href="#">Roles</a>
+                                    </td>
+                                    <td>
+                                        <a  ng-click="userCtrl.openPermissions(officer)" href="#">Permissions</a>
+                                    </td>
+                                </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="clearfix visible-md-block visible-lg-block"></div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

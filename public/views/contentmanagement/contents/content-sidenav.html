@@ -1,0 +1,18 @@
+<div class="page-aside">
+    <div class="page-aside-inner scrollable is-enabled scrollable-vertical" data-plugin="pageAsideScroll" style="position: relative;">
+        <div data-role="container" class="scrollable-container" style="height: 689px; width: 274px;">
+            <div data-role="content" class="scrollable-content" style="width: 259px;">
+                <section class="page-aside-section">
+                    <div class="list-group">
+                        <a ng-click="contentCtrl.loadContent($index)" ng-repeat="content in contentCtrl.contents track by $index" class="list-group-item" href="#"><i class="icon wb-file" aria-hidden="true"></i>[[content.title]]</a>
+                        <a ng-click="contentCtrl.createContent()" class="list-group-item" href="#"><i class="icon wb-file" aria-hidden="true"></i>Add new Content</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="scrollable-bar scrollable-bar-vertical is-disabled scrollable-bar-hide" draggable="false">
+            <div class="scrollable-bar-handle"></div>
+        </div>
+    </div>
+
+</div>

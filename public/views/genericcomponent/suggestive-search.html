@@ -1,0 +1,15 @@
+<div class="pull-right col-md-4 ">
+    <div class="form-group ">
+        <div class="input-search input-search-light">
+            <i class="input-search-icon wb-search" aria-hidden="true"></i>
+            <input ng-keyup="$ctrl.onTyping($event)" ng-model="$ctrl.query" type="text" class="form-control" name="" placeholder="Search...">
+            <button ng-click="$ctrl.resetSearch()" type="button" class="input-search-close icon wb-close" aria-label="Close"></button>
+        </div>
+        <div class="dropdown " ng-class="{open:$ctrl.open_suggestion == true, close: $ctrl.open_suggestion == false}">
+            <ul class=" dropdown-menu dropdown-menu-primary col-md-12 ">
+                <li ng-click="$ctrl.composeQuery(key)" ng-repeat="(key , search) in $ctrl.searchKeys " class="" ng-show="search.show==1"><a href="#">{{ $ctrl.query }}  in <strong>{{ search.label }}</strong></a></li>
+
+            </ul>
+        </div>
+    </div>
+</div>

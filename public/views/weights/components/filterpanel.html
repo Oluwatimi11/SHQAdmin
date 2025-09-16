@@ -1,0 +1,37 @@
+
+<div class="row row-lg">
+    <div class="col-md-12 margin-bottom-15">
+        <label class="form-inline margin-top-8 margin-right-20"><h5>Filters</h5></label>
+        <div class="btn-group" role="group" ng-if="$ctrl.batch_type !== 'products'">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Band Range
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Min Weight:</li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.weight_min" type="text" class="form-control" placeholder="eg 5"></li>
+                <li role="presentation">Max Weight:</li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.weight_max" type="text" class="form-control" placeholder="eg 15"></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Status: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation" ng-repeat="(key, status) in $ctrl.statuses">
+                    <input ng-model="$ctrl.queryComposition.status[key]" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-success" style="text-transform: capitalize">[[key]]</span></li>
+            </ul>
+        </div>
+        <div class="btn btn btn-outline btn-primary" ng-click="$ctrl.resetFilters()">
+            <i class="icon fa-remove"></i>
+            Clear Filters
+        </div>
+        <div class="btn  btn-primary" ng-click="$ctrl.applyFilter()">
+            <i class="icon fa-check"></i>
+            Apply Filters
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+
+<div class="row row-lg">
+    <div class="col-md-12 margin-bottom-15">
+        <label class="form-inline margin-top-8 margin-right-20"><h5>Filters</h5></label>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Access Status: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.is_active['1']" type="checkbox" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-success">Active</span></li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.is_active['0']" type="checkbox" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-danger">Closed</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="btn btn btn-outline btn-primary" ng-click="$ctrl.resetFilters()">
+            <i class="icon fa-remove"></i>
+            Clear Filters
+        </div>
+        <div class="btn  btn-primary" ng-click="$ctrl.applyFilter()">
+            <i class="icon fa-check"></i>
+            Apply Filters
+        </div>
+    </div>
+</div>

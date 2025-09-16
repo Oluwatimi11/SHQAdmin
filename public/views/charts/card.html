@@ -1,0 +1,13 @@
+<div class="widget widget-shadow">
+    <div class="widget-content bg-white padding-20">
+        <span class="margin-left-15 font-weight-400" style="text-transform: capitalize">[[$ctrl.cardData.text]]</span>
+        <div class="content-text text-center margin-bottom-0">
+            <i ng-if="$ctrl.cardData.indicator == 'down'" class="text-danger icon wb-triangle-down font-size-20">
+            </i>
+            <i ng-if="$ctrl.cardData.indicator == 'up'" class="text-success icon wb-triangle-up font-size-20">
+            </i>
+            <span class="font-size-40 font-weight-100 [[$ctrl.cardData.text_class]]">[[$ctrl.cardData.value | number : 0]]</span>
+            <p class="blue-grey-400 font-weight-100 margin-0">[[$ctrl.cardData.lower_text]]</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+<pagination total-record="b2bCtrl.pagination.total_count" no-of-cells="10" on-change-page-size="b2bCtrl.changePageSize(count)"  on-pagination-click="b2bCtrl.nextPage(page)" ng-if="b2bCtrl.pagination.total_count"></pagination>
+<table class="table table-hover table-striped">
+    <thead>
+    <tr>
+        <th>Created</th>
+        <th>Order Number</th>
+        <th>Order Status</th>
+        <th>Price</th>
+        <th>Shipped By</th>
+        <th>Pay Status</th>
+        <th>QA Status</th>
+        <th>Store Name</th>
+        <th>Merchant Email</th>
+        <th>Merchant Name</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!--<tr">-->
+    <!--<td></td>-->
+    <!--<td><input type="text" ng-model="searchText" class="form-control" placeholder="Filter By name"></td>-->
+    <!--<td></td>-->
+    <!--<td></td>-->
+    <!--<td></td>-->
+    <!--</tr>-->
+    <!--<tr ng-repeat="order in roleCtrl.officers | filter:searchText">-->
+    <tr ng-repeat="order in b2bCtrl.orders">
+        <td>[[order.created_date]]</td>
+        <td><a href="/b2b/orders/[[ order.entity_id ]]">[[order.commercial_id]]</a></td>
+        <td><span class="label label-success">[[order.order_state]]</span></td>
+        <td>₦ [[ order.total_paid | number:2 ]]</td>
+        <td>[[order.shipping_company]]</td>
+        <td>[[order.payout_status]]</td>
+        <td>[[order.qa_status]]</td>
+        <td>[[order.merchants.shop_name]]</td>
+        <td>[[order.merchants.email]]</td>
+        <td>[[order.merchants.firstname]] [[order.merchants.lastname]]</td>
+    </tr>
+
+    </tbody>
+</table>

@@ -1,0 +1,36 @@
+<div>
+    <span class="hide" style="display:none" id="upload_hook"></span>
+    <p>Expected CSV Format:</p>
+    <img style="width: 100%; height: 100px" src="../../img/product_reject.png">
+    <div style="margin-top: 20px" ng-if="!$ctrl.cardData.mscope.csvParsed" csv-uploader  on-ready="$ctrl.cardData.mscope.onCSVReady(data, errors)" class="uploader-container">
+        <img src="../img/img-upload.png" alt="" class="upload-icon">
+        <p>Drag and drop or click here to add files</p>
+    </div><br>
+    <div ng-if="$ctrl.cardData.mscope.csvParsed">
+        <div>
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.message]]</p>
+        </div>
+        <div ng-if="$ctrl.cardData.mscope.uploadedCsvData.success.length > 0 && !$ctrl.cardData.mscope.uploadedCsvData.serverError">
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.success.length]] products were successfully parsed. Click on proceed to process.</p>
+        </div>
+        <div style="border-bottom: 1px solid #e9e9e9; max-height: 300px;overflow: auto;" ng-if="$ctrl.cardData.mscope.uploadedCsvData.errors.length > 0">
+            <p ng-if="$ctrl.cardData.mscope.uploadedCsvData.serverError">Uploaded Products were successfully updated. But, the following sku's had one or more error(s). <a ng-click="$ctrl.cardData.mscope.downloadCsv('error')" style="cursor: pointer;">Download</a>, Fix and re-upload.</p>
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th ng-repeat="th in $ctrl.cardData.mscope.bulkUploadColumn track by $index">[[th]]</th>
+                    <th>message</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="error_item in $ctrl.cardData.mscope.uploadedCsvData.errors track by $index">
+                    <td>[[$index + 1]]</td>
+                    <th ng-repeat="td in $ctrl.cardData.mscope.bulkUploadColumn track by $index">[[$ctrl.cardData.mscope.getErrorByKey(error_item, td)]]</th>
+                    <td>[[error_item.status]]</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

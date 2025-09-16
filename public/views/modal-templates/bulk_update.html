@@ -1,0 +1,42 @@
+<div>
+    <span id="file_upload">
+        <p ng-if="!$ctrl.cardData.mscope.csvParsed">Download sample CSV for Bulk Update <a ng-click="$ctrl.cardData.mscope.downloadCsv('sample')" style="cursor: pointer;">here.</a></p>
+        <div ng-if="!$ctrl.cardData.mscope.csvParsed" csv-uploader  on-ready="$ctrl.cardData.mscope.onCSVReady(data, errors)" class="uploader-container">
+            <img src="../img/img-upload.png" alt="" class="upload-icon">
+            <p>Drag and drop or click here to add files</p>
+        </div>
+
+    </span>
+
+
+    <div ng-if="$ctrl.cardData.mscope.csvParsed">
+        <div>
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.message]]</p>
+        </div>
+        <div ng-if="$ctrl.cardData.mscope.uploadedCsvData.success.length > 0 && !$ctrl.cardData.mscope.uploadedCsvData.serverError">
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.success.length]] [[$ctrl.cardData.mscope.data_headers]](s) were successfully parsed. Click on proceed to process.</p>
+        </div>
+        <div style="border-bottom: 1px solid #e9e9e9; max-height: 300px;overflow: auto;" ng-if="$ctrl.cardData.mscope.uploadedCsvData.errors.length > 0">
+            <p ng-if="$ctrl.cardData.mscope.uploadedCsvData.serverError">Uploaded [[$ctrl.cardData.mscope.data_headers]](s) were successfully updated. But, the following sku's had one or more error(s). <a ng-click="$ctrl.cardData.mscope.downloadCsv('error')" style="cursor: pointer;">Download</a>, Fix and re-upload.</p>
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th ng-repeat="th in $ctrl.cardData.mscope.bulkUploadColumn track by $index">[[th]]</th>
+                    <th>message</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="error_item in $ctrl.cardData.mscope.uploadedCsvData.errors track by $index">
+                    <td>[[$index + 1]]</td>
+                    <th ng-repeat="td in $ctrl.cardData.mscope.bulkUploadColumn track by $index">[[$ctrl.cardData.mscope.getErrorByKey(error_item, td)]]</th>
+                    <!--<td>[[error_item.sku]]</td>-->
+                    <!--<td>[[error_item.qty]]</td>-->
+                    <td>[[error_item.status]]</td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>

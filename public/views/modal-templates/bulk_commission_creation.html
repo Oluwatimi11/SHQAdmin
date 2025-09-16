@@ -1,0 +1,53 @@
+<div>
+    <span class="hide" style="display:none" id="upload_hook"></span>
+
+    <div ng-if="!$ctrl.cardData.mscope.csvParsed" csv-uploader  on-ready="$ctrl.cardData.mscope.onCommissionCSVReady(data, errors)" class="uploader-container">
+        <img src="../img/img-upload.png" alt="" class="upload-icon">
+        <p>Drag and drop or click here to add files</p>
+    </div>
+    <div class="well well-sm" ng-if="!$ctrl.cardData.mscope.csvParsed && $ctrl.cardData.mscope.commission_selected_Action=='create'">
+        <p>Sample File</p>
+        <div >
+            <img style="" src="../img/skus.png" alt="" class="">
+        </div>
+    </div>
+    <div class="well well-sm" ng-if="!$ctrl.cardData.mscope.csvParsed && $ctrl.cardData.mscope.commission_selected_Action=='remove'">
+        <p>Sample File</p>
+        <div>
+            <img style="" src="../img/csvs.png" alt="" class="">
+        </div>
+    </div>
+
+    <div ng-if="$ctrl.cardData.mscope.csvParsed">
+        <p class="well well-sm"><strong>[[$ctrl.cardData.mscope.parsedCSVData.length]]</strong> record(s) parsed. Click <strong>Submit</strong> to proceed.</p>
+        <div>
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.message]]</p>
+        </div>
+        <div ng-if="$ctrl.cardData.mscope.uploadedCsvData.success.length > 0 && !$ctrl.cardData.mscope.uploadedCsvData.serverError">
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.success.length]] products were successfully parsed. Click on proceed to process.</p>
+        </div>
+        <div style="border-bottom: 1px solid #e9e9e9; max-height: 300px;overflow: auto;" ng-if="$ctrl.cardData.mscope.uploadedCsvData.errors.length > 0">
+            <p ng-if="$ctrl.cardData.mscope.uploadedCsvData.serverError">Uploaded Products were successfully updated. But, the following sku's had one or more error(s). <a ng-click="$ctrl.cardData.mscope.downloadCsv('error')" style="cursor: pointer;">Download</a>, Fix and re-upload.</p>
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Merchant ID</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="error_item in $ctrl.cardData.mscope.uploadedCsvData.errors track by $index">
+                    <td>[[$index + 1]]</td>
+                    <td>[[error_item.merchant_id]]</td>
+                    <td>[[error_item.message]]</td>
+                    <td>[[error_item.status]]</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <br/>
+        <p ng-if="$ctrl.cardData.mscope.uploadedCsvData.errors.length > 0"><a ng-click="$ctrl.cardData.mscope.downloadCsvError()"  style="cursor: pointer;">Download Errors</a></p>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+<div>
+    <span class="hide" style="display:none" id="upload_hook"></span>
+    <div class="form-group">
+        <label for="">
+            Mode of payment
+        </label>
+        <select ng-disabled="$ctrl.cardData.mscope.csvParsed" ng-model="$ctrl.cardData.mode_of_payment" name="mode_of_payment" class="form-control" id="">
+            <option ng-repeat="option in $ctrl.cardData.modes_of_payment" value="[[option]]">[[option]]</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <div class="checkbox-custom checkbox-primary">
+            <input type="checkbox" id="inputChecked"  ng-model="$ctrl.cardData.send_notification" ng-true-value="1"  ng-false-value="0">
+            <label for="inputChecked">Send Notification</label>
+        </div>
+    </div>
+
+    <div ng-if="!$ctrl.cardData.mscope.csvParsed" csv-uploader  on-ready="$ctrl.cardData.mscope.onCSVReady(data, errors, 'paid-status')" class="uploader-container">
+        <img src="../img/img-upload.png" alt="" class="upload-icon">
+        <p>Drag and drop or click here to add files</p>
+    </div>
+    <p class="well well-sm" ng-if="!$ctrl.cardData.mscope.csvParsed">Download sample CSV <a ng-click="$ctrl.cardData.mscope.downloadCsv('mark-as-paid')" style="cursor: pointer;"> - Sample Invoice CSV file.</a></p>
+
+    <div ng-if="$ctrl.cardData.mscope.csvParsed">
+        <p class="alert alert-warning"><strong>[[$ctrl.cardData.mscope.parsedCSVData.length]]</strong> record(s) parsed. Click <strong>Mark as paid</strong> to proceed.
+        Please be aware this action could have financial implications.
+        </p>
+        <div>
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.message]]</p>
+        </div>
+        <div ng-if="$ctrl.cardData.mscope.uploadedCsvData.success.length > 0 && !$ctrl.cardData.mscope.uploadedCsvData.serverError">
+            <p>[[$ctrl.cardData.mscope.uploadedCsvData.success.length]] products were successfully parsed. Click on proceed to process.</p>
+        </div>
+        <div style="border-bottom: 1px solid #e9e9e9; max-height: 300px;overflow: auto;" ng-if="$ctrl.cardData.mscope.uploadedCsvData.errors.length > 0">
+            <p ng-if="$ctrl.cardData.mscope.uploadedCsvData.serverError">Uploaded Invoices were successfully updated. But, the following references had one or more error(s). <a ng-click="$ctrl.cardData.mscope.downloadCsvError()" style="cursor: pointer;"> - Download Error Report</a></p>
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Reference</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="error_item in $ctrl.cardData.mscope.uploadedCsvData.errors track by $index">
+                    <td>[[$index + 1]]</td>
+                    <td>[[error_item.reference]]</td>
+                    <td>[[error_item.data]]</td>
+                    <td>[[error_item.status]]</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <br/>
+        <p ng-if="$ctrl.cardData.mscope.uploadedCsvData.errors.length > 0"><a ng-click="$ctrl.cardData.mscope.downloadCsvError()"  style="cursor: pointer;">Download Errors</a></p>
+    </div>
+</div>

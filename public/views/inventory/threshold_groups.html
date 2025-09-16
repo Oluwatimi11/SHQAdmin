@@ -1,0 +1,48 @@
+<div ng-include="'/views/inventory/inventory-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-controller="InventoryController as vm">
+
+<div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Threshold Groups Settings</h1>
+        </span>
+</div>
+
+
+<div class="page-content">
+
+    <div class="panel">
+        <div class="panel-body">
+            <div class="row">
+                <button ng-click="vm.addThresholdGroup()" class="btn btn-primary">Add Threshold Group</button>
+            </div>
+            <div class="row">
+                <pagination total-record="vm.group_pagination.total_count" no-of-cells="10" on-change-page-size="vm.changeGroupPageSize(count)" on-pagination-click="vm.nextGroupPage(page)" ng-if="vm.group_pagination.total_count"></pagination>
+            </div>
+            <br>
+            <div class="row">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th class="text-center">#</th>
+                        <th style="width: 50%">Group Name</th>
+                        <th class="text-center">Threshold Value</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                        <tr ng-repeat="group in vm.groups track by $index">
+                            <td class="text-center">[[$index +1 ]]</td>
+                            <td>[[group.name]]</td>
+                            <td class="text-center">[[group.threshold]]</td>
+                            <td class="text-center"><input  ng-model="group.status" ng-true-value="'1'" ng-false-value="'0'"  type="checkbox" onclick="return false;"></td>
+                            <td class="text-center"><i style="cursor: pointer" class="fa fa-pencil" ng-click="vm.editThresholdGroup(group)"></i>&nbsp;&nbsp;&nbsp;<i style="cursor: pointer" class="fa fa-times" ng-click="vm.deleteThresholdGroup(group)"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

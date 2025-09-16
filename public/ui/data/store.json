@@ -1,0 +1,304 @@
+{
+	"stores": [
+		{
+			"storename": "Mills LLC",
+			"id": "39940",
+			"owner": "Mr. Liliane Marquardt",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Stephanie.Pfannerstill@rhianna.biz",
+			"status": "open",
+			"phone": "538-267-3580"
+		},
+		{
+			"storename": "Jacobs-Cartwright",
+			"id": "09389",
+			"owner": "Mrs. Kaci Brekke",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Francis@izabella.co.uk",
+			"status": "open",
+			"phone": "168-889-2882 x285"
+		},
+		{
+			"storename": "Dickens and Daughters",
+			"id": "00000",
+			"owner": "Connie Dach",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Makenna_Davis@henri.ca",
+			"status": "open",
+			"phone": "1-879-122-2608 x993"
+		},
+		{
+			"storename": "Steuber-Kozey",
+			"id": "92376",
+			"owner": "Marcos Dooley",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Kallie@agustin.biz",
+			"status": "open",
+			"phone": "(925)313-3977 x696"
+		},
+		{
+			"storename": "Hodkiewicz and Sons",
+			"id": "86938",
+			"owner": "Elnora Zieme MD",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Abbigail@terrence.me",
+			"status": "open",
+			"phone": "1-046-239-2829 x87520"
+		},
+		{
+			"storename": "Hauck and Daughters",
+			"id": "74560",
+			"owner": "Raphael Hackett",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Khalil@kitty.net",
+			"status": "open",
+			"phone": "1-258-466-9243"
+		},
+		{
+			"storename": "Heathcote and Sons",
+			"id": "78360",
+			"owner": "Gerard Cormier",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Kay_Adams@vince.ca",
+			"status": "open",
+			"phone": "297-112-4108 x4458"
+		},
+		{
+			"storename": "Beahan-Gerhold",
+			"id": "32424",
+			"owner": "Robbie Schumm",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Sabrina@ashton.com",
+			"status": "open",
+			"phone": "735-334-7929 x6556"
+		},
+		{
+			"storename": "Lesch Group",
+			"id": "75384",
+			"owner": "Georgette Beatty DDS",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Juliet@pauline.info",
+			"status": "open",
+			"phone": "1-335-445-9355"
+		},
+		{
+			"storename": "Macejkovic LLC",
+			"id": "64328",
+			"owner": "Diamond DuBuque",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Opal@dina.net",
+			"status": "open",
+			"phone": "308-044-7497 x0426"
+		},
+		{
+			"storename": "Jacobi Group",
+			"id": "53880",
+			"owner": "Willy Durgan",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Kelsi.Lubowitz@ova.io",
+			"status": "open",
+			"phone": "757-980-0073 x528"
+		},
+		{
+			"storename": "Huels, Tillman and McKenzie",
+			"id": "83349",
+			"owner": "Guadalupe Ullrich",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Gabe_Auer@wilford.name",
+			"status": "open",
+			"phone": "791.047.7039 x1107"
+		},
+		{
+			"storename": "Wilderman, Terry and Gorczany",
+			"id": "20801",
+			"owner": "Mireya Wintheiser",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Chasity_Ankunding@sarina.co.uk",
+			"status": "open",
+			"phone": "(984)244-5997 x56978"
+		},
+		{
+			"storename": "Gleichner Inc",
+			"id": "77650",
+			"owner": "Rosalee Harber",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Randi_Price@german.info",
+			"status": "open",
+			"phone": "1-108-732-3296 x07164"
+		},
+		{
+			"storename": "Cronin-Boehm",
+			"id": "93040",
+			"owner": "Ms. Leanna Williamson",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Allen@hayden.us",
+			"status": "open",
+			"phone": "945-092-1551"
+		},
+		{
+			"storename": "Schmitt and Sons",
+			"id": "77788",
+			"owner": "Trent Goldner",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Vivian@kaylee.us",
+			"status": "open",
+			"phone": "1-466-623-1046 x7137"
+		},
+		{
+			"storename": "Medhurst, Baumbach and Schultz",
+			"id": "29998",
+			"owner": "Janice Weissnat",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Coty@isabelle.org",
+			"status": "open",
+			"phone": "1-746-060-2838"
+		},
+		{
+			"storename": "Ebert Group",
+			"id": "01649",
+			"owner": "Jess Block",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Norwood@enos.org",
+			"status": "open",
+			"phone": "1-403-155-3939"
+		},
+		{
+			"storename": "Koss LLC",
+			"id": "98289",
+			"owner": "Casandra Smith",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Ezequiel_Rutherford@vicenta.com",
+			"status": "open",
+			"phone": "(538)486-4226"
+		},
+		{
+			"storename": "Grimes-Fadel",
+			"id": "95956",
+			"owner": "Laverne Abshire",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Reba_Walter@ricky.ca",
+			"status": "open",
+			"phone": "(013)988-1533 x8958"
+		},
+		{
+			"storename": "Tremblay, Conroy and Bechtelar",
+			"id": "12506",
+			"owner": "Keyshawn Pouros",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Dane_Bechtelar@van.co.uk",
+			"status": "open",
+			"phone": "251-785-5248"
+		},
+		{
+			"storename": "Collins Group",
+			"id": "35127",
+			"owner": "Emilia Turner",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Callie.Harris@melany.tv",
+			"status": "open",
+			"phone": "090.948.5845 x9852"
+		},
+		{
+			"storename": "Nader and Sons",
+			"id": "73691",
+			"owner": "Charlene Sipes",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Van.Heller@fletcher.us",
+			"status": "open",
+			"phone": "402.929.1517 x91919"
+		},
+		{
+			"storename": "Lindgren-Zieme",
+			"id": "66613",
+			"owner": "Juston Reynolds",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Nova.Quigley@kasey.us",
+			"status": "open",
+			"phone": "467-555-9659"
+		},
+		{
+			"storename": "Morar LLC",
+			"id": "37247",
+			"owner": "Mariane Roob Sr.",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Janet@greg.com",
+			"status": "open",
+			"phone": "(801)276-5340 x889"
+		},
+		{
+			"storename": "Block Inc",
+			"id": "67226",
+			"owner": "Gabriella Zboncak",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Larissa.Bins@sarah.ca",
+			"status": "open",
+			"phone": "725.551.1903 x69099"
+		},
+		{
+			"storename": "Sauer-Lubowitz",
+			"id": "02954",
+			"owner": "Berneice Waelchi",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Freda@vernie.info",
+			"status": "open",
+			"phone": "450-282-9498 x03848"
+		},
+		{
+			"storename": "Lueilwitz, Considine and Gorczany",
+			"id": "57733",
+			"owner": "Cierra Kuhn",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Elna@megane.me",
+			"status": "open",
+			"phone": "1-181-747-1793 x37623"
+		},
+		{
+			"storename": "Satterfield, Rolfson and Luettgen",
+			"id": "51219",
+			"owner": "Dr. Deanna Dickinson",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Lucie.Jerde@lorenzo.com",
+			"status": "open",
+			"phone": "280-982-5527"
+		},
+		{
+			"storename": "Witting, Klein and Bednar",
+			"id": "79688",
+			"owner": "Birdie Kreiger",
+			"label": "success",
+			"created": "1996-11-10",
+			"email": "Velda.Nader@bettie.com",
+			"status": "open",
+			"phone": "(926)688-4088 x2853"
+		}
+	]
+}

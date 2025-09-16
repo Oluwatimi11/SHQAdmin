@@ -1,0 +1,3 @@
+<select  ng-model="$ctrl.cardData.fulfilment_type" ng-init="$ctrl.cardData.fulfilment_type=$ctrl.cardData.mscope.ProductParentInfo.fulfilment_type" class="form-control" id="fulfilment_type">
+    <option value="[[fulfilmentType.id]]" ng-repeat="fulfilmentType in $ctrl.cardData.mscope.fulfilmentTypes">[[fulfilmentType.name]]</option>
+</select>

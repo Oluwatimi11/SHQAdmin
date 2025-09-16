@@ -1,0 +1,11 @@
+{
+  "name": "konga/sellerhq",
+  "description": "Seller HQ Admin app",
+  "license": "proprietary",
+  "require": {
+    "predis/predis": "1.1.*@dev",
+    "nesbot/carbon": "1.21.0",
+    "guzzlehttp/guzzle": "~6.0",
+    "google/apiclient": "1.*"
+  }
+}

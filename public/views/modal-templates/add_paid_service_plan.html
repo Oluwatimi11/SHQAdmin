@@ -1,0 +1,49 @@
+<div class="alert alert-danger alert-dismissible"  role="alert" ng-if="$ctrl.cardData.mscope.error != ''"> <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+    </button>[[$ctrl.cardData.mscope.error]]
+</div>
+<div class="form-group">
+    <label for="">
+        Name:
+    </label>
+    <input type="text" class="form-control" value="[[$ctrl.cardData.mscope.new_plan.name]]" ng-model="$ctrl.cardData.mscope.new_plan.name" required>
+</div>
+
+<div class="form-group">
+    <label for="">
+        Description:
+    </label>
+    <textarea  class="form-control" value="[[$ctrl.cardData.mscope.new_plan.description]]" ng-model="$ctrl.cardData.mscope.new_plan.description" ></textarea>
+</div>
+
+<div class="form-group">
+    <label for="">
+        Amount:
+    </label>
+    <input type="number" min="0.00" class="form-control" string-to-number value="[[$ctrl.cardData.mscope.new_plan.amount ]]" ng-model="$ctrl.cardData.mscope.new_plan.amount" >
+</div>
+
+<div class="form-group">
+    <label for="">
+        Duration(days): Duration specified will be equivalent to 1 cycle
+    </label>
+    <input type="number" min="0"  class="form-control" string-to-number value="[[$ctrl.cardData.mscope.new_plan.duration ]]" ng-model="$ctrl.cardData.mscope.new_plan.duration" >
+</div>
+
+<div class="form-group">
+    <label>
+        <input type="checkbox" ng-true-value="'1'" ng-false-value="'0'" ng-model="$ctrl.cardData.mscope.new_plan.is_trial"  >
+        &nbsp; Trial
+    </label>
+    <br>
+    <label>
+        <input type="checkbox" ng-true-value="'1'" ng-false-value="'0'"  ng-model="$ctrl.cardData.mscope.new_plan.is_default" >
+        &nbsp; Default
+    </label>
+    <br>
+    <label>
+        <input type="checkbox" ng-true-value="'1'" ng-false-value="'0'"  ng-model="$ctrl.cardData.mscope.new_plan.is_visible" >
+        &nbsp; Visibility
+    </label>
+
+</div>

@@ -1,0 +1,143 @@
+
+<div class="row row-lg">
+    <div class="col-md-12 margin-bottom-15">
+        <label class="form-inline margin-top-8 margin-right-20"><h5>Filters</h5></label>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Store Name:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Store name</li>
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.shop_name" class="form-control" placeholder="Store Name"></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Date Created:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li class="input-daterange" data-plugin="datepicker">
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.registered_at['from']" type="text" class="form-control" placeholder="From:" name="start">
+                    </div>
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.registered_at['to']"  type="text" class="form-control" placeholder="To:" name="end">
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Owner: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Store First Name:</li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.firstname" type="text" class="form-control" placeholder="eg Adelola Musa"></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Store ID:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Store ID:</li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.merchant_id" type="text" class="form-control" placeholder="eg 2481"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Email:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Merchant Email: </li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.email" type="text" class="form-control" placeholder="eg temi@gmail.com"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Phone:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Phone Number:</li>
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.mobile_number" type="text" class="form-control" placeholder="eg 08042345112"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Status: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['1']" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-success">Open</span></li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['0']" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-danger">Closed</span>
+                </li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['3']" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-info">Vacation</span>
+                </li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.status['2']" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-warning">Suspended</span>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Qa Status
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.should_qa['1']" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-danger">Marked</span></li>
+                <li role="presentation">
+                    <input ng-model="$ctrl.queryComposition.should_qa['0']" type="checkbox" id="" name="for[]" value="project" required="" data-fv-field="for[]">
+                    <span class="label label-success">Verified</span>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"  data-toggle="dropdown" aria-expanded="true">
+                Product Type: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation" ng-repeat=" (productType, id) in $ctrl.productTypes " >
+                    <input ng-model="$ctrl.queryComposition.product_type[id]" value="1" type="checkbox">
+                    <span  class="label label-success">[[productType]]</span></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"  data-toggle="dropdown" aria-expanded="true">
+                Service Group: All
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation" ng-repeat=" group in $ctrl.paidServiceGroups " >
+                    <input ng-model="$ctrl.queryComposition.paid_service_group[group.id]" ng-show=" group.is_visible === '1'" value="1" type="checkbox">
+                    <span ng-show=" group.is_visible === '1'" class="label label-success">[[ group.name ]]</span></li>
+            </ul>
+        </div>
+        <div class="btn btn btn-outline btn-primary" ng-click="$ctrl.resetFilters()">
+            <i class="icon fa-remove"></i>
+            Clear Filters
+        </div>
+        <div class="btn  btn-primary" ng-click="$ctrl.applyFilter()">
+            <i class="icon fa-check"></i>
+            Apply Filters
+        </div>
+    </div>
+</div>

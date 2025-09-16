@@ -1,0 +1,8 @@
+<p ng-if="$ctrl.cardData.status == 'enable'">
+    You have selected [[$ctrl.cardData.selectedStores.length]] stores to be enabled for Self Fulfil. Do you
+    want to continue?
+</p>
+<p ng-if="$ctrl.cardData.status == 'disable'">
+    You have selected [[$ctrl.cardData.selectedStores.length]] stores to be disabled for Self Fulfil. These merchants
+    will no longer be able to Self Fulfil Orders. Do you want to continue?
+</p>

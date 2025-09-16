@@ -1,0 +1,59 @@
+
+<div class="page-header">
+    <h1 class="page-title font-size-26 font-weight-100">Content Management</h1>
+</div>
+
+<div class="panel panel-bordered animation-scale-up" style="animation-fill-mode: backwards; animation-duration: 250ms; animation-delay: 0ms;width: 95%;margin-left: auto;margin-right: auto">
+    <div class="panel-heading">
+        <h3 class="panel-title">Sections</h3>
+    </div>
+    <div class="panel-body">
+        <div class="btn-group margin-right-10 pull-right" role="group" style="margin: 22px 0;">
+            <button type="button" ng-click="sectionCtrl.createSection()" class="btn btn-success"  style="font-size: 15px;padding: 8px;">Create Section</button>
+        </div>
+
+        <div class="row row-lg">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                        <tr>
+                            <th>
+                                <input ng-true-value="1" ng-false-value="0" ng-model="sectionCtrl.all_checked" type="checkbox">
+                            </th>
+                            <th>Title</th>
+                            <th>Section Type</th>
+                            <th>Content Type</th>
+                            <th>Content</th>
+                            <th>Edit</th>
+                            <th>Created</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr ng-repeat="section in sectionCtrl.sections">
+                            <td>
+                                <label><input ng-model="sectionCtrl.checkedSections[block.id]" ng-true-value="1" ng-false-value="0" type="checkbox"></label>
+                            </td>
+                            <td style="text-transform: capitalize"><strong><a href="/content_management/blocks/[[section.block_id]]/sections/[[section.id]]/contents">[[section.title]]</a></strong></td>
+                            <td>[[section.section_type]]</td>
+                            <td>[[section.content_type]]</td>
+                            <td>[[section.content]]</td>
+                            <td>
+                                <span class="badge badge-md badge-success" ng-click="sectionCtrl.updateSection(section)" style="cursor: pointer"><i class="icon fa-pencil"></i></span>
+                            </td>
+                            <td>[[section.created]]</td>
+                            <td>
+                                <input  ng-model="section.status" type="checkbox" ng-checked="section.status == 'active'" disabled style="transform: scale(1.5);margin-left: 30%">
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="clearfix visible-md-block visible-lg-block"></div>
+        </div>
+
+
+    </div>
+</div>

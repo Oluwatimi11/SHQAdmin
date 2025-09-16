@@ -1,0 +1,60 @@
+<div ng-include="'/views/weights/weights-sidenav.html'" class="page-aside"></div>
+<div class="page-main">
+<div class="page-header ">
+    <h1 class="page-title font-size-26 font-weight-100 pull-left">Merchant Fee</h1>
+    <suggestive-search applicable-filters="weightCtrl.suggestiveFilterKeys" query="weightCtrl.query" on-enter-hit="weightCtrl.onFilterClick(data, true)"></suggestive-search>
+    <div class="clearfix"></div>
+ </div>
+<div class="page-main" >
+    <div class="page-content">
+        <div class="panel"
+            style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
+            <div class="row">
+                <div class="panel-heading">
+                    <div>
+                        <div class="panel-body">
+                            <div class="container-fluid">
+                                <pagination total-record="weightCtrl.pagination.total_count" no-of-cells="10" on-change-page-size="weightCtrl.changePageSize(count)"  on-pagination-click="weightCtrl.nextPage(page)" ng-if="weightCtrl.pagination.total_count"></pagination>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>MerchantID</th>
+                                                        <th>Merchant Name</th>
+                                                        <th>Store Name</th>
+                                                        <th>Email Address</th>
+                                                        <th>Status</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr  ng-repeat="store in weightCtrl.stores">
+                                                        <td>[[store.merchant_id]]</td>
+                                                        <td>[[store.lastname +" "+ store.firstname]]</td>
+                                                        <td>[[store.shop_name]]</td>
+                                                        <td>[[store.email]]</td>
+                                                        <td>
+                                                            <span ng-class= "{ 'label label-success' : weightCtrl.hasWeight(store), 'label label-danger': !weightCtrl.hasWeight(store)}" style="padding-top: 0%;">[[weightCtrl.hasWeight(store) ? 'Has Weight': 'No Weight']]</span>
+                                                            </td>
+                                                        <td>
+                                                            <button class="btn btn btn-outline btn-primary" ng-click="weightCtrl.openMerchantWeight(store)">
+                                                                [[weightCtrl.hasWeight(store) ? 'View Fees': 'Add Fees']]
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

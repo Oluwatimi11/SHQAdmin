@@ -1,0 +1,79 @@
+<span ng-controller="MerchantServiceController as vm">
+    <div ng-include="'/views/stores/store-sidenav.html'" class="page-aside"  ng-controller="WalletController as storeDetailCtrl"></div>
+    <div class="page-main">
+
+
+        <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title ">Paid Services</h1>
+        </span>
+        </div>
+        <div class="page-content">
+
+            <div class="panel">
+
+            <div class="panel-body">
+                <div class="col-md-12">
+
+                    <div class="example-wrap margin-lg-0">
+                <div class="nav-tabs-horizontal">
+                    <ul class="nav nav-tabs nav-tabs-line" data-plugin="nav-tabs" role="tablist">
+                    <li ng-repeat="store in vm.storeServices" ng-if="store.paid_service_group.is_visible == 1" ng-class="{'active' : vm.active_tab == store.paid_service_group.id}" ng-click="vm.loadTabData(store.paid_service_group.id)" role="presentation" >
+                        <a style="cursor: pointer;" >[[store.paid_service_group.name]]</a>
+                    </li>
+                  </ul>
+                    <br>
+                    <div class="form-group form-inline">
+                      <label for="email2">Paid Service Plan:</label>
+                      <input type="text" class="form-control" id="email2" value="[[vm.data.plan]]" disabled="">
+                    </div>
+
+                  <div class="tab-content padding-top-20">
+                      <div class="row">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th style="width: 30%; text-align: center">Setting Name</th>
+                            <th style="width: 40%; text-align: center">Setting Description</th>
+                            <th style="width: 20%; text-align: center">Current Value</th>
+                            <th style="width: 10%; text-align: center">Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr ng-repeat=" setting in vm.settings">
+                            <td>[[$index + 1]]</td>
+                            <td style="text-align: center">[[setting.paid_service_setting_type.label]]</td>
+                            <td>[[setting.paid_service_setting_type.description]]</td>
+                            <td style="text-align: center;">
+                                <span ng-if="setting.paid_service_setting_type.value_type_id == vm.settingValueType.NUMBER">[[setting.value]]</span>
+                                <span ng-if="setting.paid_service_setting_type.value_type_id == vm.settingValueType.FLAG">
+                                    <input class=""  ng-checked="setting.value == 1" type="checkbox" readonly disabled>
+                                </span>
+                                <span ng-if="setting.paid_service_setting_type.value_type_id == vm.settingValueType.RANGE" class="row">
+                                    <div class="col-md-6">
+                                        <label for=""><strong>Min</strong></label>
+                                        <input class="form-control" readonly disabled value="[[setting.rangeValMin == null ? 'N/A' : setting.rangeValMin]]" ></div>
+                                    <div class="col-md-6">
+                                        <label for=""><strong>Max</strong></label>
+                                        <input class="form-control" readonly disabled value="[[setting.rangeValMax == null ? 'N/A' : setting.rangeValMax]]"  ></div>
+
+                                </span>
+                            </td>
+                            <td style="text-align: center">
+                                <span ng-if="setting.is_active == 1"><span class="label label-success">Active</span></span>
+                                <span ng-if="setting.is_active == 0"><span class="label label-danger">Not-Active</span></span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                  </div>
+                </div>
+              </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</span>

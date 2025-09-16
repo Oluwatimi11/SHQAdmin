@@ -1,0 +1,82 @@
+<div >
+    <!-- ng-controller="WeightController as $ctrl" -->
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Distinct Star #[[$ctrl.cardData.mscope.current_merchant.merchant_id]]</h1>
+        </span>
+    </div>
+    <div class="form-group weight-card">
+        <div class="weight-card-padding">
+            <div class="row margin-bottom-15" >
+                <div class="col-md-12">
+                    <label class="font-weight-bold font-size-18 black">New Band Fee:</label>
+                    <div class="btn btn-primary pull-right"
+                        ng-disabled="!(($ctrl.cardData.mscope.fromselectedWeight && $ctrl.cardData.mscope.toselectedWeight && $ctrl.cardData.mscope.Fee)
+                         && ($ctrl.cardData.mscope.fromselectedWeight < $ctrl.cardData.mscope.toselectedWeight) );"
+                        ng-click="$ctrl.cardData.mscope.addFee($ctrl.cardData.mscope.current_merchant.merchant_id)">
+                        Add Fees
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    From: (kg) <br/>
+                    <input type="number" ng-model="$ctrl.cardData.mscope.fromselectedWeight" name="fromWeight" placeholder="Enter Weight (From)" class="form-control"
+                        required />
+                </div>
+                <div class="col-md-4">
+                    To: (kg) <br/>
+                    <input type="number" ng-model="$ctrl.cardData.mscope.toselectedWeight" name="toWeight" placeholder="Enter Weight (to)" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    Fee <br/>
+                    <input type="number" ng-model="$ctrl.cardData.mscope.Fee" name="weight_fee" placeholder="Enter Weight Fee" class="form-control" id="weight_fee">
+                </div>
+                
+            </div>
+            <div class="row">
+                <p class="margin-left-10" ng-show="($ctrl.cardData.mscope.fromselectedWeight && $ctrl.cardData.mscope.toselectedWeight && $ctrl.cardData.mscope.Fee) && ($ctrl.cardData.mscope.fromselectedWeight > $ctrl.cardData.mscope.toselectedWeight)">The Weight Range <span class="font-weight-700 black">(To)</span> must be higher than <span class="font-weight-700 black">(From)</span></p>
+             </div>
+        </div>
+        <div class=" weight-list">
+            <h3 class="margin-left-10">List of Bands</h3>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>From (kg)</th>
+                            <th>To (kg)</th>
+                            <th>Fee</th>
+                            <th width="25%">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="weight in $ctrl.cardData.mscope.weights" >
+                    <td ng-If-start="weight.is_active == '1'">
+                    <input type="number" ng-model="weight.from" name="weightfrom" placeholder="Enter Weight (From)" class="form-control"
+                    required ng-disabled="$ctrl.cardData.mscope.isDisabled($index)" />
+                    <!--[[weight.from]]-->
+                    </td>
+                    <td >
+                    <input type="number" ng-model="weight.to" name="weightto" placeholder="Enter Weight (To)" class="form-control"
+                    required ng-disabled="$ctrl.cardData.mscope.isDisabled($index)" />
+                    <!--[[weight.to]]-->
+                    </td>
+                    <td >
+                    <input type="number" ng-model="weight.charge" name="charge" placeholder="Enter Charge" class="form-control"
+                    required ng-disabled="$ctrl.cardData.mscope.isDisabled($index)"/>
+                    </td>
+                     <td ng-If-end>
+                    <button ng-if="!$ctrl.cardData.mscope.allowEditing" class="btn btn-sm btn-primary" ng-click="$ctrl.cardData.mscope.editWeight($index,weight)">Edit</button>
+                    <button ng-if="$index === $ctrl.cardData.mscope.weightIndex && $ctrl.cardData.mscope.allowEditing" class="btn btn-sm btn-primary" ng-click="$ctrl.cardData.mscope.editWeight($index,weight)">Update</button>
+                    <button ng-if="!$ctrl.cardData.mscope.allowEditing" class="btn btn-sm btn-danger">Delete</button>
+                    <button ng-if="$index === $ctrl.cardData.mscope.weightIndex && $ctrl.cardData.mscope.allowEditing" class="btn btn-sm btn-danger" ng-click="$ctrl.cardData.mscope.cancelEdit($index,weight)">Cancel</button>
+                    </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+                
+    </div>
+</div>

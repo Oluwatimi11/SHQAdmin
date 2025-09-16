@@ -1,0 +1,6 @@
+<div class="panel">
+    <select class="form-control" name="content-list">
+        <option value="">---Please Select---</option>
+        <option value="[[content.id]]" ng-repeat="content in $ctrl.cardData.mscope.contents">[[content.title]]</option>
+    </select>
+</div>

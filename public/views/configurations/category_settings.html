@@ -1,0 +1,57 @@
+<div ng-include="'/views/configurations/config-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-controller="CategorySettingController as vm" >
+
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Category Settings</h1>
+        </span>
+    </div>
+
+    <div class="page-content">
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <div class="nav-tabs-horizontal">
+                    <ul class="nav nav-tabs nav-tabs-line" data-plugin="nav-tabs" role="tablist">
+                        <li ng-repeat="webstore in vm.webStores"  ng-class="{'active' : vm.active_web_store == webstore.id}" ng-click="vm.getExcludedCategories(webstore.id)" role="presentation" >
+                            <a >[[webstore.name]]</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+            <div class="panel-body">
+                <pagination total-record="vm.pagination.total_count" no-of-cells="10"  on-change-page-size="vm.changePageSize(count)" on-pagination-click="vm.nextPage(page)" ng-if="vm.pagination.total_count"></pagination>
+                    <span  class="panel-title">
+                         Excluded Categories
+                        <button ng-click="vm.addExcludedCategory()" class="btn btn-primary">Add Category</button>
+                    </span>
+
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Category name</th>
+                        <th>Category id</th>
+                        <th>Created at</th>
+                        <th>Remove</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr  ng-repeat="category in vm.excluded_categories  track by $index">
+                            <td>[[$index +1]]</td>
+                            <td>[[category.category_name]]</td>
+                            <td>[[category.category_id]]</td>
+                            <td>[[category.created_at]]</td>
+                        <td><button  class="btn btn-xs btn-danger " ng-click="vm.remove(category.category_id)">
+                            <i class="icon fa-minus"></i>
+                        </button></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

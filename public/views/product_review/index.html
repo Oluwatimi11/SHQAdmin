@@ -1,0 +1,44 @@
+<div class="page-main" ng-controller="ProductReviewController as vm">
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Product Review Distribution</h1>
+        </span>
+    </div>
+    <div class="page-content">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="row">
+                    <button ng-click="vm.addReviewers()" class="btn btn-primary">Add Officer</button>
+                    <button ng-click="vm.resetDistribution()" class="btn btn-danger">Reset Distribution</button>
+                </div>
+                <div class="row">
+                    <pagination total-record="vm.pagination.total_count" no-of-cells="10" on-change-page-size="vm.changePageSize(count)" on-pagination-click="vm.nextPage(page)" ng-if="vm.pagination.total_count"></pagination>
+                </div>
+                <br>
+                <div class="row">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th class="text-center">#</th>
+                            <th style="width: 50%">Officer Name</th>
+                            <th class="text-center">Officer Email</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tr ng-repeat="reviewer in vm.reviewers track by $index">
+                            <td class="text-center">[[$index +1 ]]</td>
+                            <td><a ng-href="/product_review/[[reviewer.officer.id]]">[[reviewer.officer.last_name + " " + reviewer.officer.first_name]]</a></td>
+                            <td class="text-center">[[reviewer.officer.email]]</td>
+                            <td class="text-center"><input  ng-model="reviewer.status_id" ng-true-value="'1'" ng-false-value="'0'"  type="checkbox" onclick="return false;"></td>
+                            <td class="text-center">&nbsp;&nbsp;&nbsp;<i style="cursor: pointer" class="fa fa-times" ng-click="vm.removeReviewer(reviewer.id)"></i></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

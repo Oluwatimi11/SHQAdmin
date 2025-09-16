@@ -1,0 +1,91 @@
+<span ng-controller="MerchantServiceController as vm">
+    <div ng-include="'/views/stores/store-sidenav.html'" class="page-aside"  ng-controller="WalletController as storeDetailCtrl"></div>
+<div class="page-main">
+
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Paid Service History</h1>
+        </span>
+    </div>
+
+
+    <div class="page-content">
+
+        <div class="panel">
+            <div class="panel-body">
+                <paid-service-history-filter on-filter-click="vm.onFilterClick(data)"></paid-service-history-filter>
+                <pagination total-record="vm.pagination.total_count" no-of-cells="10" on-change-page-size="vm.changePageSize(count)"  on-pagination-click="vm.nextPage(page)" ng-if="vm.pagination.total_count"></pagination>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="nav-tabs-horizontal">
+                            <ul class="nav nav-tabs nav-tabs-line" data-plugin="nav-tabs" role="tablist">
+                                 <li ng-repeat="service in vm.unique_services"  ng-class="{'active' : vm.active_history_tab == service.id}" ng-click="vm.loadPaidServiceHistroy(service.id, 0, true)" role="presentation" >
+                                    <a style="cursor: pointer;" >[[service.name]]</a>
+                                  </li>
+
+                            </ul>
+                            <div class="dataTables_paginate paging_simple_numbers pull-right" id="DataTables_Table_0_paginate">
+                            <ul class="pagination pull-right" style="margin: auto">
+
+                            </ul>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+
+            <div class="table-responsive"  ng-if="vm.history.length > 0">
+                <table class="table table-hover table-striped">
+                    <thead>
+                    <tr>
+                        <th>Created At</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Payment date</th>
+                        <th>Mode of Payment</th>
+                        <th>Reference</th>
+                        <th>Duration</th>
+                        <th>Paid By</th>
+                        <th>Comment</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                      <tr ng-repeat="history in vm.history" class="ng-scope">
+                            <td>[[history.created_at | toDate]]</td>
+                            <td>[[history.paid_service.name]]</td>
+                            <td>&#8358[[history.amount]]</td>
+                            <td>[[history.payment_history.payment_date | toDate]]</td>
+                            <td>[[history.payment_history.mode_of_payment.name]]</td>
+                            <td>[[history.payment_reference]]</td>
+                            <td>[[history.start_date | toDate]] -[[history.end_date | toDate]]</td>
+                            <td>[[history.done_by]]</td>
+                            <td>[[history.comment]]</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div ng-if="vm.history.length == 0 && vm.loaded">
+                <br>
+                <br>
+                <strong>No history for this service group yet </strong>
+            </div>
+        </div>
+                </div>
+                <div class="row">
+                </div>
+            </div>
+
+        </div>
+        <div class="page-footer">
+
+        </div>
+    </div>
+</div>
+</span>
+

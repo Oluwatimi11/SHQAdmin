@@ -1,0 +1,115 @@
+<div ng-include="'/views/weights/weights-sidenav.html'" class="page-aside"></div>
+<div class="page-main">
+    <div class="page-header clearfix store-profile-header">
+         <span class="pull-left">
+            <h1 class="page-title "> Global Fee</h1>
+        </span>
+    </div>
+    <div class="page-content">
+        <div class="panel"
+            style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
+            <div class="row">
+                <div class="panel-heading">
+                    <div>
+                        <div class="panel-body">
+                            <div class="container-fluid">
+        <div class="form-group padding-top-5 weight-card">
+            <div class="weight-card-padding">
+                    <div class="row margin-bottom-15" >
+                <div class="col-md-12">
+                    <label class="font-weight-bold font-size-18">New Band Fee:</label>
+                    <div class="btn btn-primary pull-right"
+                    ng-disabled="!((weightCtrl.fromselectedWeight && weightCtrl.toselectedWeight && weightCtrl.Fee) && (weightCtrl.fromselectedWeight < weightCtrl.toselectedWeight) );"
+                    ng-click="weightCtrl.addFee()">
+                        Add Fees
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                    <div class="col-md-4">
+                        From: (kg) <br/>
+                        <input type="number" ng-model="weightCtrl.fromselectedWeight" name="fromWeight" placeholder="Enter Weight (From)" class="form-control"
+                                required />
+                    </div>
+                    <div class="col-md-4">
+                        To: (kg) <br/>
+                        <input type="number" ng-model="weightCtrl.toselectedWeight" name="toWeight" placeholder="Enter Weight (to)" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        Fee <br/>
+                        <input type="number" ng-model="weightCtrl.Fee" name="weight_fee" placeholder="Enter Weight Fee" class="form-control" id="weight_fee">
+                    </div>
+
+            </div>
+            <div class="row">
+            <p class="margin-left-10" ng-show="(weightCtrl.fromselectedWeight && weightCtrl.toselectedWeight && weightCtrl.Fee) && (weightCtrl.fromselectedWeight > weightCtrl.toselectedWeight)">The Weight Range <span class="font-weight-700 black">(To)</span> must be higher than <span class="font-weight-700 black">(From)</span></p>
+            </div>
+        </div>
+
+        </div>
+        <div class="form-group padding-top-10 ">
+            <h3>List of Bands</h3>
+            <weight-filter query="weightCtrl.query" on-filter-click="weightCtrl.onFilterClick(data)"></weight-filter>
+                <div class=""
+                 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
+                    <div class="row">
+                            <div class="container-fluid">
+                                <pagination total-record="weightCtrl.pagination.total_count" no-of-cells="10" on-change-page-size="weightCtrl.changePageSize(count)"  on-pagination-click="weightCtrl.nextPage(page)" ng-if="weightCtrl.pagination.total_count"></pagination>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>From (kg)</th>
+                                                        <th>To (kg)</th>
+                                                        <th>Fee</th>
+                                                        <th>Status</th>
+                                                        <th width="25%">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr ng-repeat="weight in weightCtrl.weights" >
+                                                <td>
+                                                <input type="number" ng-model="weight.from" name="weightfrom" placeholder="Enter Weight (From)" class="form-control"
+                                                required ng-disabled="weightCtrl.isDisabled($index)" />
+                                                </td>
+                                                <td >
+                                                <input type="number" ng-model="weight.to" name="weightto" placeholder="Enter Weight (To)" class="form-control"
+                                                required ng-disabled="weightCtrl.isDisabled($index)" />
+                                                </td>
+                                                <td >
+                                                <input type="number" ng-model="weight.charge" name="charge" placeholder="Enter Charge" class="form-control"
+                                                required ng-disabled="weightCtrl.isDisabled($index)"/>
+                                                </td>
+                                                <td>
+                                                    <button ng-if="weight.is_active == '0'" class="btn btn-sm btn-success" ng-click="weightCtrl.changeWeightStatus($index,weight)">Enable</button>
+                                                    <button ng-if="weight.is_active == '1'" class="btn btn-sm btn-danger" ng-click="weightCtrl.changeWeightStatus($index,weight)">Disable</button>
+                                                
+                                                </td>
+                                                <td >
+                                                <button ng-if="!weightCtrl.allowEditing" class="btn btn-sm btn-primary" ng-click="weightCtrl.editWeight($index,weight)">Edit</button>
+                                                <button ng-if="$index === weightCtrl.weightIndex && weightCtrl.allowEditing" class="btn btn-sm btn-primary" ng-click="weightCtrl.editWeight($index,weight)">Update</button>
+                                                <button ng-if="$index === weightCtrl.weightIndex && weightCtrl.allowEditing" class="btn btn-sm btn-danger" ng-click="weightCtrl.cancelEdit($index,weight)">Cancel</button>
+                                                </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+        </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,28 @@
+<div style="max-height: 500px; overflow: auto;">
+    <div class="row">
+        <div class="col-md-12">
+            <input ng-model="searchText" type="text" placeholder="Filter List" class="form-control">
+        </div>
+    </div>
+    <table class="table table-hover table-striped " style="">
+        <thead>
+        <tr>
+            <th>Role Name</th>
+            <th style="width:156px"> Status</th>
+        </tr>
+
+        </thead>
+        <tbody >
+        <tr ng-if="$ctrl.cardData.mscope.roles.length > 0" ng-repeat=" role in $ctrl.cardData.mscope.roles | filter:searchText">
+            <td>[[role.label | refactorText : '_' | upperCaseFormat]]</td>
+            <td>
+                <label>
+                    <input type="checkbox" ng-init="$ctrl.cardData.mscope.roles[$index].isSelected = $ctrl.cardData.mscope.officerRolesIDs.indexOf(role.entity_id) > -1 ? 1 : 0" ng-checked="$ctrl.cardData.mscope.roles[$index].isSelected == 1" ng-true-value="1" ng-false-value="0"  ng-model="$ctrl.cardData.mscope.roles[$index].isSelected" >
+                </label>
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+</div>
+

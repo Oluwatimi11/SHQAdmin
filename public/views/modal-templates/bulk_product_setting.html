@@ -1,0 +1,20 @@
+<div >
+    <span class="hide" style="display:none" id="upload_hook"></span>
+    <p  ng-if="$ctrl.cardData.mscope.bulk_settings_data == null" >Download sample CSV for [[$ctrl.cardData.setting_label]] Update <a ng-click="$ctrl.cardData.mscope.download_product_settings_csv($ctrl.cardData.setting_label)" style="cursor: pointer;">here.</a></p>
+    <div ng-if="$ctrl.cardData.mscope.bulk_settings_data == null" csv-uploader  on-ready="$ctrl.cardData.mscope.onProdSettingCSVReady(data, errors)" style="width: 100%; height: 100px; cursor: pointer; background-color: #f7f7f7; border: dotted #e9e9e9; margin-bottom: 7px; text-align: center;padding-top: 50px">
+        <span>Click to Select File | Drag and Drop File here</span>
+    </div>
+    <div ng-if="$ctrl.cardData.mscope.bulk_settings_data != null" class="well well-md">
+        <span>This file contains [[$ctrl.cardData.mscope.bulk_settings_data.data.length]] record(s)</span>
+    </div>
+    <div class="form-group">
+        <label for="">
+            Action Type
+        </label>
+        <select ng-model="$ctrl.cardData.mscope.selectedAction" name="reason" class="form-control" id="">
+            <option value="">Select Action ....</option>
+            <option value="1">Enable Setting</option>
+            <option value="0">Disable Setting</option>
+        </select>
+    </div>
+</div>

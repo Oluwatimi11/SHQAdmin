@@ -1,0 +1,94 @@
+<div class="row ">
+    <div ng-hide="$ctrl.loading" class="col-md-12 margin-bottom-15  ">
+        <label class="form-inline margin-top-8 margin-right-20"><h5>Filters</h5></label>
+
+        <div class="btn-group hide" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+               Created Date
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li  role="presentation">
+                    <div class="input-group">
+                        <input type="text" class="form-control" ng-model="$ctrl.queryComposition.created_at" placeholder="Batch creation date" >
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="btn-group hide" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Drop-Off Scheduled Date
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+
+                <li role="presentation"><input ng-model="$ctrl.queryComposition.scheduled_at" type="text" class="form-control" placeholder="Scheduled date for drop-off"></li>
+            </ul>
+        </div>
+        <div class="btn-group " role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Merchant Name
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.merchant_name" class="form-control" placeholder="Merchant Name"></li>
+            </ul>
+        </div>
+        <div class="btn-group " role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Merchant Contact
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.merchant_contact" class="form-control" placeholder="Merchant Contact"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group " role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Batch Number
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.batch_number" class="form-control" placeholder="Batch Number"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Status: <span style="text-transform: capitalize">[[$ctrl.selectedStatus]]</span>
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation" ng-repeat="(key, status) in $ctrl.statuses">
+                    <input ng-change="$ctrl.onStatusChange()" ng-model="$ctrl.selectedStatus" type="radio" id="" name="for[]" value="[[key]]" required="" data-fv-field="for[]">
+                    <span class="label label-success" style="text-transform: capitalize">[[key]]</span></li>
+            </ul>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Sort By: <span style="text-transform: capitalize">[[$ctrl.queryComposition.sort_order]]</span>
+                <span class="caret"></span>
+            </button>
+            <ul ng-init="$ctrl.queryComposition.sort_order='desc'" class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation" ng-repeat="key in ['desc', 'asc']">
+                    <input ng-model="$ctrl.queryComposition.sort_order" type="radio" id="" name="for[]" value="[[key]]" required="" data-fv-field="for[]">
+                    <span class="label label-success" style="text-transform: capitalize">[[key]]</span></li>
+            </ul>
+        </div>
+        
+        <div class="btn btn btn-outline btn-primary" ng-click="$ctrl.resetFilters()">
+            <i class="icon fa-remove"></i>
+            Clear Filters
+        </div>
+        <div class="btn  btn-primary" ng-click="$ctrl.applyFilter()">
+            <i class="icon fa-check"></i>
+            Apply Filters
+        </div>
+        <div class="divider"><br></div>
+    </div>
+
+</div>

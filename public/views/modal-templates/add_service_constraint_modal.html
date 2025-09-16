@@ -1,0 +1,28 @@
+<div class="form-group">
+    <p>
+        <label for="">Paid Service Setting</label>
+        <select  class="form-control" id="" ng-model="$ctrl.cardData.selected_paid_service_id" ng-change="$ctrl.cardData.mscope.groupSelectionChange($ctrl.cardData.selected_paid_service_id, 'modal');$ctrl.cardData.type_name = $ctrl.cardData.mscope.allSettings[$ctrl.cardData.selected_paid_service_id].value_type.name">
+            <option ng-if="$ctrl.cardData.mscope.selectedServiceIDs.indexOf(service.id) < 0" ng-repeat="service in $ctrl.cardData.mscope.allSettings" value="[[service.id]]">[[service.label]]</option>
+        </select>
+        <br>
+        <div class="well well-sm" ng-if="$ctrl.cardData.selected_paid_service_id != ''" >
+            <label for="">[[$ctrl.cardData.mscope.allSettings[$ctrl.cardData.selected_paid_service_id].label]]</label>
+            <input ng-model="$ctrl.cardData.value" min="0" ng-if="$ctrl.cardData.mscope.allSettings[$ctrl.cardData.selected_paid_service_id].value_type.name == $ctrl.cardData.mscope.FIELDTYPES.NUMBER" class="form-control" type="">
+            <div ng-if="$ctrl.cardData.mscope.allSettings[$ctrl.cardData.selected_paid_service_id].value_type.name == $ctrl.cardData.mscope.FIELDTYPES.RANGE" class="row">
+                <div class="col-md-6">
+                    <label for="">Min</label>
+                    <input ng-model="$ctrl.cardData.minValue" class="form-control" type="number" min="0" ></div>
+                <div class="col-md-6">
+                    <label for="">Max</label>
+                    <input ng-model="$ctrl.cardData.maxValue" class="form-control" type="number" min="0"></div>
+            </div>
+            <div class="row" ng-if="$ctrl.cardData.mscope.allSettings[$ctrl.cardData.selected_paid_service_id].value_type.name == $ctrl.cardData.mscope.FIELDTYPES.FLAG">
+                <div class="col-md-6">
+                    <label for="">
+                        <input ng-true-value="1" ng-false-value="0" ng-model="$ctrl.cardData.value" class="" type="checkbox"></label>
+                </div>
+            </div>
+        </div>
+
+    </p>
+</div>

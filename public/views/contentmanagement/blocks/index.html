@@ -1,0 +1,54 @@
+<div class="page-header">
+    <h1 class="page-title font-size-26 font-weight-100">Content Management</h1>
+</div>
+
+<div class="panel panel-bordered animation-scale-up" style="animation-fill-mode: backwards; animation-duration: 250ms; animation-delay: 0ms;width: 95%;margin-left: auto;margin-right: auto">
+    <div class="panel-heading">
+        <h3 class="panel-title">Blocks</h3>
+    </div>
+    <div class="panel-body">
+        <div class="btn-group margin-right-10 pull-right" role="group" style="margin: 22px 0;">
+            <button type="button" ng-click="blockCtrl.createBlock()" class="btn btn-success"  style="font-size: 15px;padding: 8px;">Create Block</button>
+        </div>
+
+        <div class="row row-lg">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                        <tr>
+                            <th>
+                                <input ng-true-value="1" ng-false-value="0" ng-model="blockCtrl.all_checked" type="checkbox">
+                            </th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Edit</th>
+                            <th>Created</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr ng-repeat="block in blockCtrl.blocks">
+                            <td>
+                                <label><input ng-model="blockCtrl.checkedBlocks[block.id]" ng-true-value="1" ng-false-value="0" type="checkbox"></label>
+                            </td>
+                            <td style="text-transform: capitalize"><strong><a href="/content_management/blocks/[[block.id]]/sections">[[block.title]]</a></strong></td>
+                            <td>[[block.description]]</td>
+                            <td>
+                                <span class="badge badge-md badge-success" ng-click="blockCtrl.updateBlock(block)" style="cursor: pointer"><i class="icon fa-pencil"></i></span>
+                            </td>
+                            <td>[[block.created]]</td>
+                            <td>
+                                <input  ng-model="block.status" type="checkbox" ng-checked="block.status == 'active'" disabled style="transform: scale(1.5);margin-left: 30%">
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="clearfix visible-md-block visible-lg-block"></div>
+        </div>
+
+
+    </div>
+</div>

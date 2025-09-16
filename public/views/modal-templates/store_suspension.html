@@ -1,0 +1,37 @@
+<p ng-if="$ctrl.cardData.status == 'suspend'">
+    You have selected [[$ctrl.cardData.selectedStores.length]] stores for suspension. Do you
+    want to continue?
+</p>
+<p ng-if="$ctrl.cardData.status == 'close'">
+    You have selected [[$ctrl.cardData.selectedStores.length]] stores for closure. These merchants
+    will no longer be able to access seller's portal. Do you want to continue?
+</p>
+<p ng-if="$ctrl.cardData.status == 'open'">
+    You are about to restore [[$ctrl.cardData.selectedStores.length]] stores. Do you
+    want to continue?
+</p>
+
+<div ng-if="['close','suspend'].indexOf($ctrl.cardData.status) > -1">
+    <div class="form-group">
+        <label for="">
+            Reason
+        </label>
+        <select ng-model="$ctrl.cardData.reason_id" name="reason" class="form-control" id="">
+            <option ng-repeat="option in $ctrl.cardData.suspensionReasons track by option.entity_id" value="[[option.entity_id]]">[[option.option_name]]</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="">
+            Comment (Optional)
+        </label>
+        <textarea ng-model="$ctrl.cardData.comment" class="form-control"></textarea>
+    </div>
+    <div class="form-group" ng-if="$ctrl.cardData.status == 'suspend'">
+        <span for="">
+            Suspend till (Optional)
+        </span>
+        <date-time-picker on-filter-click="$ctrl.cardData.mscope.setDate(selectedDate)"></date-time-picker>
+
+    </div>
+
+</div>

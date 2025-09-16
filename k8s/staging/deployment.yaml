@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: shqadmin
+  name: shqadmin
+spec:
+  progressDeadlineSeconds: 2147483647
+  replicas: 1
+  revisionHistoryLimit: 2147483647
+  selector:
+    matchLabels:
+      app: shqadmin
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: shqadmin
+    spec:
+      containers:
+      - env:
+        - name: APPLICATION_ENV
+          value: staging
+        - name: oauth_client_id
+          valueFrom:
+            secretKeyRef:
+              key: oauth_client_id
+              name: shqadmin-secret
+        - name: oauth_client_secret
+          valueFrom:
+            secretKeyRef:
+              key: oauth_client_secret
+              name: shqadmin-secret
+        - name: REDIS_SERVER
+          value: shqadmin-redis
+        - name: REDIS_PORT
+          value: "6379"
+        - name: SHQMW_BASE_URL
+          value: http://staging2-sellerhqmw.igbimo.com
+        - name: LogPath
+          value: /var/log/applications/shq_admin
+        - name: GRAPHQL_URL
+          value: http://staging-shq-admin-api.igbimo.com/v1/graphql
+        - name: GOOGLE_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: shqadmin-secret
+              key: google-client-id
+        - name: GOOGLE_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: shqadmin-secret
+              key: google-client-secret
+        - name: GOOGLE_REDIRECT_URL
+          valueFrom:
+            secretKeyRef:
+              name: shqadmin-secret
+              key: google-redirect-url
+        image: gcr.io/konga-stage/shqadmin:latest
+        imagePullPolicy: Always
+        name: shqadmin
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        - containerPort: 443
+          name: https
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /status
+            port: 80
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 60
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        cloud.google.com/gke-nodepool: backend-stage-preemtpible
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30

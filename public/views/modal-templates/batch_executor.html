@@ -1,0 +1,62 @@
+
+<div class="modal fade modal-fade-in-scale-up in" id="exampleNiftyFadeScale" aria-hidden="true" aria-labelledby="exampleModalTitle" role="dialog" tabindex="-1" style="display: block; padding-right: 15px;z-index: 2000">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button ng-click="$ctrl.closeModal()"  type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title"> [[$ctrl.bulkModal.options.title]]</h4>
+                <p>
+                    [[$ctrl.bulkModal.options.description]]
+                </p>
+            </div>
+            <div id="modal_body" class="modal-body" style="max-height: 600px; overflow: auto">
+                <div class="row">
+                    <div class="col col-md-8">
+                        <p>
+                        <div>
+                            <div ng-repeat="(key, task) in $ctrl.bulkModal.tasks">
+                                <span class="label label-info pull-right"> Total Size: [[task.data.length]] </span>
+                                <label >[[task.label]] </label>
+                                <div class="progress">
+                                    <div class="progress-bar " ng-class="{'active': !task.isComplete,'progress-bar-striped': !task.isComplete, 'progress-bar-success':(task.isComplete && task.errors == null), 'progress-bar-danger':(task.isComplete && task.errors != null)}" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                                        <span class="sr-only">Running</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </p>
+                    </div>
+                    <div class="col col-md-4">
+                        <div class="well">
+                            <h1>[[$ctrl.bulkModal.percent | number:1]]% <small>[[$ctrl.bulkModal.completed]] Jobs</small></h1>
+                            <span>Completed</span>
+                        </div>
+                        <div class="well">
+                            <h1>[[$ctrl.bulkModal.total]] <small>[[$ctrl.bulkModal.data_size]] records</small></h1>
+                            <span>Total Job</span>
+                        </div>
+                        <div class="well" ng-if="$ctrl.bulkModal.error_count > 0">
+                            <h1 style="color: red">[[$ctrl.error_rate | number:1]]% <small>[[$ctrl.bulkModal.error_count]] Errors</small></h1>
+                            <span>Errors</span>
+                            <p>
+                                <button ng-click="$ctrl.downLoadButtonClicked()" class="btn btn-warning">Download Errors</button>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" id="">
+                <button ng-click="$ctrl.closeBulkModal()" type="button" class="btn btn-default margin-0" data-dismiss="modal">Close</button>
+                <span id="buttons_holder">
+
+                </span>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade in"></div>

@@ -1,0 +1,30 @@
+<pagination total-record="roleCtrl.pagination.total_count" no-of-cells="10" on-change-page-size="roleCtrl.changePageSize(count)"  on-pagination-click="roleCtrl.nextPage(page)" ng-if="roleCtrl.pagination.total_count"></pagination>
+<table class="table table-hover table-striped">
+    <thead>
+    <tr>
+        <th>Officer ID</th>
+        <th>Officer Name - First Name & Last Name</th>
+        <th>Email</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr ng-show="roleCtrl.officers.length > 0">
+        <td></td>
+        <td><input type="text" ng-model="searchText" class="form-control" placeholder="Filter By name"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr ng-repeat="officer in roleCtrl.officers | filter:searchText">
+        <td>[[officer.id]]</td>
+        <td><a >[[officer.first_name]] [[officer.last_name]]</a></td>
+        <td>[[officer.email]]</td>
+        <td>
+            <span ng-if="officer.is_active == '0'" class="label label-danger">Closed</span>
+            <span ng-if="officer.is_active == '1'" class="label label-success">Active</span>
+        </td>
+    </tr>
+
+    </tbody>
+</table>

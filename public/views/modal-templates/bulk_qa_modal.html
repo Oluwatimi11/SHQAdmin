@@ -1,0 +1,36 @@
+<div class="xpage-content xcontainer-fluid">
+    <div class="xpanel">
+        <div>
+            <div class="xcol-md-10">
+                <div class="form-group">
+                    <label for="qa-comment">Qa Comment:</label>
+                    <textarea type="text" ng-model="$ctrl.cardData.mscope.qa_comment" class="form-control" id="qa-comment"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>QA Listing Period</label></br>
+                    <div class="input-daterange row" data-plugin="datepicker">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class='input-group date' id='listing_start'>
+                                    <input type='text' class="form-control"
+                                           ng-model="$ctrl.cardData.mscope.listing_start" data-date-time/>
+                                    <span class="input-group-addon"><span class="wb-calendar"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class='input-group date' id='listing_end'>
+                                    <input type='text' class="form-control"
+                                           ng-model="$ctrl.cardData.mscope.listing_end" data-date-time/>
+                                    <span class="input-group-addon"><span class="wb-calendar"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

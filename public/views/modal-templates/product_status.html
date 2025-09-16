@@ -1,0 +1,11 @@
+<div ng-if="$ctrl.cardData.mscope.errorMessage != ''" class="alert alert-danger">
+    <p>[[$ctrl.cardData.mscope.errorMessage]]</p>
+</div>
+<p>
+    You are about to [[$ctrl.cardData.status]] [[$ctrl.cardData.selectedProducts.length]] products. Do you
+    want to continue?
+</p>
+<div class="form-group">
+    <label for="comment">Comment</label>
+    <textarea ng-model="$ctrl.cardData.comment" class="form-control" id="comment"></textarea>
+</div>

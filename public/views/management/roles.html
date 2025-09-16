@@ -1,0 +1,49 @@
+<div ng-include="'/views/management/management-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-controller="roleController as roleCtrl" >
+    <div class="page-header ">
+        <h1 class="page-title font-size-26 font-weight-100">Roles Management</h1>
+    </div>
+    <div class="page-content container-fluid">
+        <div class="panel">
+            <div class="panel-body container-fluid">
+                <div class="row" style="margin-bottom: 30px;">
+                    <div class="col-md-12">
+                        <div class="btn-group "  role="group">
+                            <select ng-change ="roleCtrl.onRoleChange(role)" ng-model="roleCtrl.selectedRole.entity_id" class="form-control" name="" id="" >
+                                <option value=""> Select a role  </option>
+                                <option  ng-value="role.entity_id" ng-repeat="role in roleCtrl.roles track by $index"> [[role.name | refactorText : '_' | upperCaseFormat]] </option>
+                            </select>
+                        </div>
+                        <button ng-click="roleCtrl.openCreateRoleModal()" class="btn btn-info pull-right">Create New Role</button>
+                        <button ng-click="roleCtrl.updatePermissions()" ng-show="roleCtrl.selectedRolePermissionIDs.length > 0" class="btn btn-warning pull-right">Update Permission</button>
+                        <button ng-click="roleCtrl.assignRoleToOfficer()" ng-show="roleCtrl.selectedOfficers.length > 0" class="btn btn-warning pull-right">Assign Role</button>
+                    </div>
+
+                </div>
+
+                <!-- table -->
+                <div class="row row-lg">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="nav-tabs-horizontal">
+                                <ul class="nav nav-tabs nav-tabs-line" data-plugin="nav-tabs" role="tablist">
+                                    <li ng-class="{'active' : roleCtrl.section == null}" class="" role="presentation"><a data-toggle="" href="/management/roles/[[roleCtrl.selectedRole.entity_id]]" >Permissions</a></li>
+                                    <li ng-class="{'active' : roleCtrl.section == 'officers'}" role="presentation"><a data-toggle="" href="/management/roles/[[roleCtrl.selectedRole.entity_id]]/officers" >Officers</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+
+                    <div class="col-md-12">
+                        <div ng-if="roleCtrl.section == null" ng-include src="'/views/management/partials/permissions_list.html'"></div>
+                        <div ng-if="roleCtrl.section == 'officers'" ng-include src="'/views/management/partials/officers_list.html'"></div>
+                    </div>
+                    <div class="clearfix visible-md-block visible-lg-block"></div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="page-main" ng-controller="ProductReviewController as vm">
+
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Reviewer Products</h1>
+        </span>
+    </div>
+
+    <div class="page-content">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="row">
+                    <pagination total-record="vm.pagination.total_count" no-of-cells="10" on-change-page-size="vm.changePageSize(count)" on-pagination-click="vm.nextPage(page)" ng-if="vm.pagination.total_count"></pagination>
+                </div>
+                <br>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-danger" ng-if="vm.check_products_length > 0"  ng-click="vm.deleteMultipleProducts()">Delete checked</button>
+                </div>
+                <div class="row">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th class="text-center">
+                                <input ng-true-value="1" ng-false-value="0" ng-model="vm.all_products_checked" type="checkbox">
+                            </th>
+                            <th class="text-center">#</th>
+                            <th style="width: 50%">Product Name</th>
+                            <th class="text-center">SKU</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr ng-repeat="product in vm.selected_group_products track by $index">
+                            <td class="text-center">
+                                <label><input ng-model="vm.checkedProducts[product.product_id]" ng-true-value="1" ng-false-value="0" type="checkbox"></label>
+                            </td>
+                            <td class="text-center">[[$index + 1]]</td>
+                            <td><a ng-href="/products/detail/[[product.product_id]]" target="_blank">[[product.name]]</a></td>
+                            <td class="text-center">[[product.sku]]</td>
+                            <td class="text-center"><i style="cursor: pointer" class="fa fa-times" ng-click="vm.deleteProduct(product.product_id)"></i></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

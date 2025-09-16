@@ -1,0 +1,28 @@
+{
+  "locations": [
+    {
+        "State": "Abia",
+        "Capital" : "Umuahia"
+    },
+    {
+      "State": "Adamawa",
+      "Capital" : "Yola"
+    },
+    {
+      "State": "Bauchi",
+      "Capital" : "Bauchi"
+    },
+    {
+      "State": "Borno",
+      "Capital" : "Yola"
+    },
+    {
+      "State": "Cross-River",
+      "Capital" : "Calabar"
+    },
+    {
+      "State": "Delta",
+      "Capital" : "Asaba"
+    }
+  ]
+}

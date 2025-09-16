@@ -1,0 +1,36 @@
+<div ng-include="'/views/contentmanagement/contents/content-sidenav.html'" class="page-aside"></div>
+<div class="page-main">
+    <div class="panel-heading">
+        <h3 class="panel-title">Contents</h3>
+    </div>
+    <div class="panel-body">
+        <div class="xcol-md-10">
+            <div class="form-group">
+                <label for="content-title">Content Title</label>
+                <input type="text" ng-model="contentCtrl.selectedContent.title" class="form-control" id="content-title">
+                <label for="layout-type">Layout Type</label>
+                <select class="form-control" id="layout-type" ng-model="contentCtrl.selectedContent.layout_type" name="content-list">
+                    <option value="">---Please Select---</option>
+                    <option value="[[layout_type]]" ng-repeat="layout_type in contentCtrl.layout_types">[[layout_type]]</option>
+                </select>
+                <label for="content-type">Content Type</label>
+                <select class="form-control" id="content-type" ng-model="contentCtrl.selectedContent.content_type" name="content-list">
+                    <option value="">---Please Select---</option>
+                    <option value="[[content_type]]" ng-repeat="content_type in contentCtrl.content_types">[[content_type]]</option>
+                </select>
+                <label for="content-position">Content Position</label>
+                <input type="text" ng-model="contentCtrl.selectedContent.position" class="form-control" id="content-position">
+            </div>
+        </div>
+        <text-angular ng-model="contentCtrl.selectedContent.content"></text-angular>
+        <div class="form-check">
+            <label class="form-check-label">
+                <input type="checkbox" ng-true-value="'active'" ng-false-value="'inactive'" ng-model="contentCtrl.selectedContent.status" class="form-check-input">
+                Activate Content
+            </label>
+        </div>
+        <div class="btn-group margin-right-10 pull-right" role="group" style="margin: 22px 0;">
+            <button type="button" ng-click="contentCtrl.saveContent(contentCtrl.type)" class="btn btn-success"  style="font-size: 15px;padding: 8px;">Save Content</button>
+        </div>
+    </div>
+</div>

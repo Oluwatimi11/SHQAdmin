@@ -1,0 +1,71 @@
+<div ng-include="'/views/products/product-detail-sidenav.html'" class="page-aside"></div>
+    <div class="page-main">
+        <div class="page-header clearfix store-profile-header">
+            <span class="pull-left"> <h1 class="page-title ">[[productSettingCtrl.Product.name]]
+            </h1></span>
+            <span class="pull-left store-status">
+                Status: <strong>
+                <span ng-if="productSettingCtrl.Product.status== 'enabled'">Enabled</span>
+                <span ng-if="productSettingCtrl.Product.status== 'disabled'">Disabled</span>
+            </strong> | Date Created: <strong>[[productSettingCtrl.Product.created_at]] <!--(2 years ago)-->
+            </strong> | ID: <strong>[[productSettingCtrl.Product.entity_id]]</strong> </span>
+    
+            <div class="example example-buttons" style="margin-bottom: 0; margin-top: 0">
+    
+    
+                <div class="btn-group pull-right " role="group">
+                    <button type="button" class="btn btn-success dropdown-toggle" id="" data-toggle="dropdown" aria-expanded="false">
+                        Contact Store
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="" role="menu">
+                        <li role="presentation"><a href="javascript:void(0)" role="menuitem">Messages Seller</a></li>
+                        <li role="presentation"><a href="javascript:void(0)" role="menuitem">View Contact</a></li>
+                    </ul>
+                </div>
+    
+                <div class="btn-group pull-right " role="group">
+                    <button type="button" class="btn btn-outline btn-primary dropdown-toggle" id="" data-toggle="dropdown" aria-expanded="false">
+                        View Product
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="exampleIconDropdown2" role="menu">
+                        <li role="presentation"><a  target="_blank" href="//konga.com/merchant/[[productSettingCtrl.Product.merchant.merchant_id]]" role="menuitem">View On Konga.com</a></li>
+                        <li role="presentation"><a href="javascript:void(0)" role="menuitem">View as Store Admin (SHQ)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    
+         <div class="page-content" >
+               <div class="panel" >
+                  <div class="panel-body ">
+    
+                    <div class="row">
+    
+                      <table class="table table-bodered">
+                          <thead>
+                          <tr>
+                              <th>Settings</th>
+                          <th>Status</th>
+                          </tr>
+    
+                          </thead>
+                          <tbody>
+                          <tr ng-repeat="setting in productSettingCtrl.all_product_settings track by $index">
+                              <td>[[setting.label]]</td>
+                            <td>
+                                  <input ng-if="setting.value_type == productSettingCtrl.FLAG_TYPE" ng-init="productSettingCtrl.all_product_settings[$index].selected = productSettingCtrl.check(setting.entity_id)" ng-model="productSettingCtrl.all_product_settings[$index].selected" type="checkbox" ng-true-value="1" ng-false-value="0">
+                                  <input ng-if="setting.value_type == productSettingCtrl.STRING_TYPE" type="text" class="form-control" ng-init="productSettingCtrl.all_product_settings[$index].value = productSettingCtrl.checkValue(setting.entity_id)" ng-model="productSettingCtrl.all_product_settings[$index].value" placeholder="Enter text here" >
+                                  <input ng-if="setting.value_type == productSettingCtrl.NUMBER_TYPE" type="number" class="form-control" ng-init="productSettingCtrl.all_product_settings[$index].value = productSettingCtrl.checkValue(setting.entity_id)" ng-model="productSettingCtrl.all_product_settings[$index].value" placeholder="eg 5" >
+                            </td>
+                          </tr>
+                          </tbody>
+                      </table>
+                    </div>
+                   <!-- End Panel -->
+                        <button class="btn btn-primary pull-right" ng-click="productSettingCtrl.updateProductSettingModal()">Save Changes</button>
+                  </div>
+               </div>
+     </div>
+    </div>

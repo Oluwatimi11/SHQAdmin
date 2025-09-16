@@ -1,0 +1,97 @@
+image:
+  name: shqadmin
+  repository: gcr.io/konga-stage/shqadmin:latest
+  pullPolicy: Always   
+
+service:
+  type: NodePort
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
+  - name: https
+    port: 443
+    targetPort: 443
+
+nodeSelector:
+  cloud.google.com/gke-nodepool: backend-stage-preemtpible
+      
+redis:
+  enabled: true
+  extraLabels:
+    tier: redis
+
+strategy:
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 1
+
+revisionHistoryLimit: 5
+
+ingress:
+  enabled: true
+  fullnameOverride: shqadmin
+  annotations:
+    kubernetes.io/ingress.class: nginx
+  hosts: 
+    - host: staging-shqadmin.igbimo.com
+      paths:
+        - /
+  tls:
+    - secretName: igbimo-tls
+      hosts:
+        - staging-shqadmin.igbimo.com
+
+probes:
+  enabled: true
+  readinessProbe:
+    httpGet:
+      path: /status
+      port: 80
+    periodSeconds: 60
+    initialDelaySeconds: 10
+  livenessProbe:
+    httpGet:
+      path: /status
+      port: 80
+    periodSeconds: 60
+    initialDelaySeconds: 10
+
+env:
+- name: APPLICATION_ENV
+  value: staging
+- name: oauth_client_id
+  valueFrom:
+    secretKeyRef:
+      key: oauth_client_id
+      name: shqadmin-secret
+- name: oauth_client_secret
+  valueFrom:
+    secretKeyRef:
+      key: oauth_client_secret
+      name: shqadmin-secret
+- name: REDIS_SERVER
+  value: shqadmin-redis
+- name: REDIS_PORT
+  value: "6379"
+- name: SHQMW_BASE_URL
+  value: http://staging2-sellerhqmw.igbimo.com
+- name: LogPath
+  value: /var/log/applications/shq_admin
+- name: GRAPHQL_URL
+  value: http://staging-shq-admin-api.igbimo.com/v1/graphql
+- name: GOOGLE_CLIENT_ID
+  valueFrom:
+    secretKeyRef:
+      name: shqadmin-secret
+      key: google-client-id
+- name: GOOGLE_CLIENT_SECRET
+  valueFrom:
+    secretKeyRef:
+      name: shqadmin-secret
+      key: google-client-secret
+- name: GOOGLE_REDIRECT_URL
+  valueFrom:
+    secretKeyRef:
+      name: shqadmin-secret
+      key: google-redirect-url

@@ -1,0 +1,129 @@
+
+<div class="page-header">
+    <div class="pull-left ">
+        <h1 class="page-title font-size-26 font-weight-100"> Trading Dashboard</h1>
+    </div>
+    <span class="pull-left store-status">
+        <strong>Categories</strong>: Phones, Fashion + 3 More
+    </span>
+    <span class="pull-right text-right">
+         <div class="pull-left ">
+             <ul class="nav nav-pills nav-pills-rounded chart-action" data-plugin="nav-tabs">
+                 <li  ng-click="tradingCtrl.switchDateView(1);" ng-class="{'active':tradingCtrl.selected_view==1 || tradingCtrl.selected_view == null}"><a data-toggle="tab"  href="#">Today</a></li>
+                 <li ng-click="tradingCtrl.switchDateView(7);"  ng-class="{'active':tradingCtrl.selected_view==7}"><a data-toggle="tab"  href="#">Week</a></li>
+                 <li ng-click="tradingCtrl.switchDateView(30);" ng-class="{'active':tradingCtrl.selected_view==30}"><a data-toggle="tab" href="#">Month</a></li>
+                 <li ng-click="tradingCtrl.switchDateView(365);" ng-class="{'active':tradingCtrl.selected_view==365}"><a data-toggle="tab" href="#">Year</a></li>
+             </ul>
+         </div>
+    </span>
+    <div class="clearfix"></div>
+</div>
+<div class="page-content container-fluid">
+    <div class="row" data-by-row="true">
+        <div class="col-lg-3 col-sm-6 col-xs-12 info-panel" ng-repeat="item in tradingCtrl.cardItems" style="cursor: pointer">
+            <a href="[[item.action_path]]"><card-docker data="item"></card-docker></a>
+        </div>
+        <!--<div class="col-md-3">
+            <h4 class="">Products Analysis</h4>
+            <span>In the last 24hours.</span>
+
+        </div>
+        <div class="col-md-3">
+            <h4 class="">Products Analysis</h4>
+            <span>In the last 24hours.</span>
+        </div>
+        <div class="col-md-3">
+            <h4 class="">Products Analysis</h4>
+            <span>In the last 24hours.</span>
+        </div>
+-->
+    </div>
+    <div class="row"  data-by-row="true">
+        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 ">
+            <!-- Browser Flow Widget -->
+            <div  class="widget widget-shadow widget-content bg-white padding-20">
+                <span class="margin-left-15 font-weight-400">Top Selling Products</span>
+                <div class="widget-content">
+                    <div class="col-sm-12 col-xs-12">
+                        <!-- Browsers Vists Table -->
+                        <div class="example table-responsive">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Units Sold</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="pane_item in tradingCtrl.paneItemsMedium['TopSellingProducts'] track by $index">
+                                    <td>
+                                        [[($index + 1)]]
+                                    </td>
+                                    <td>
+                                        <a href="/products">[[pane_item.product.product_title]]</a>
+                                    </td>
+                                    <td>
+                                        [[pane_item.total_qty.value]]
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+                    <!-- End Browsers Vists Table -->
+                </div>
+
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 ">
+            <!-- Browser Flow Widget -->
+            <div  class="widget widget-shadow widget-content bg-white padding-20">
+                <span class="margin-left-15 font-weight-400">Top Selling Stores</span>
+                <div class="widget-content">
+                    <div class="col-sm-12 col-xs-12">
+                        <!-- Browsers Vists Table -->
+                        <div class="example table-responsive">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Store</th>
+                                    <th>Merchant Name</th>
+                                    <th>Units Sold</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                <tr ng-repeat="pane_item in tradingCtrl.paneItemsMedium['TopSellingStores']">
+                                    <td>
+                                        [[($index + 1)]]
+                                    </td>
+                                    <td>
+                                        <a href="/stores/[[pane_item.merchant.merchant_id]]">[[pane_item.merchant.shop_name]]</a>
+                                    </td>
+                                    <td>
+                                        [[pane_item.merchant.first_name]] [[pane_item.merchant.last_name]]
+                                    </td>
+                                    <td>
+                                        [[pane_item.total_qty.value]]
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+                    <!-- End Browsers Vists Table -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

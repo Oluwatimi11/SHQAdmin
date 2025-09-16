@@ -1,0 +1,343 @@
+<div ng-include="'/views/stores/store-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-show="storeDetailCtrl.Store.shop_name != null">
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left"> <h1 class="page-title "> [[storeDetailCtrl.Store.shop_name]]
+        </h1></span>
+        <span class="pull-left store-status">
+            Status: <strong>
+            <span ng-if="storeDetailCtrl.Store.status==0">Closed</span>
+            <span ng-if="storeDetailCtrl.Store.status==1">Open</span>
+            <span ng-if="storeDetailCtrl.Store.status==2">Suspended</span>
+            <span ng-if="storeDetailCtrl.Store.status==3">Vacation</span>
+            </strong> | Date Created: <strong>[[storeDetailCtrl.Store.registered_at]] <!--(2 years ago)-->
+        </strong> | ID: <strong>[[storeDetailCtrl.Store.merchant_id]]</strong> </span>
+
+        <div class="example example-buttons" style="margin-bottom: 0; margin-top: 0">
+
+            <div class="btn-group pull-right " role="group">
+                <button type="button" class="btn btn-success dropdown-toggle" id="" data-toggle="dropdown" aria-expanded="false">
+                    Contact Store
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="" role="menu">
+                    <li role="presentation"><a  target="_blank" href="//konga.com/[[storeDetailCtrl.Store.shop_url]]" role="menuitem">View On Konga.com</a></li>
+                    <li role="presentation"><a href="javascript:void(0)" role="menuitem">View as Store Admin (SHQ)</a></li>
+                    <li role="presentation"><a href="javascript:void(0)" role="menuitem">Messages Seller</a></li>
+                    <li role="presentation"><a href="javascript:void(0)" role="menuitem">View Contact</a></li>
+                    <li role="presentation"><a href="javascript:void(0)" ng-click="storeDetailCtrl.accessRequestToken()" role="menuitem">Access Request Token</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="page-content">
+
+        <div class="panel">
+            <h3 class="panel-title" style="display: inline-block">Verification
+                <span ng-class="{'label-success' : storeDetailCtrl.Store.orientation_status == '1', 'label-danger' : storeDetailCtrl.Store.orientation_status == '0' }" class="label label-primary">[[storeDetailCtrl.Store.orientation_status == '1' ? '' : 'Not']] Verified</span>
+            </h3>
+            <h3 class="panel-title" style="display: inline-block">QA Verification
+                <span ng-class="{'label-success' : storeDetailCtrl.Store.should_qa == '1', 'label-danger' : storeDetailCtrl.Store.should_qa == '0' }" class="label label-primary">[[storeDetailCtrl.Store.should_qa == '1' ? '' : 'Not']] Marked for QA Verification</span>
+            </h3>
+                <span ng-class="{'label-success' : storeDetailCtrl.Store.should_qa == '1', 'label-danger' : storeDetailCtrl.Store.should_qa == '0' }" class="label label-primary">[[storeDetailCtrl.qa_period]]</span>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-dividered list-group-full col-md-6">
+                            <li class="list-group-item "><input type="checkbox" ng-checked="storeDetailCtrl.Store.verification.phone_verified=='1'" > Phone</li>
+                            <li class="list-group-item"><input type="checkbox" ng-checked="storeDetailCtrl.Store.verification.email_verified=='1'" > Email</li>
+                            <li class="list-group-item"><input type="checkbox" ng-checked="storeDetailCtrl.Store.orientation_status=='1'" > Merchant Orientation
+                            </li>
+                        </ul>
+                        <ul class="list-group list-group-dividered list-group-full col-md-6">
+                            <li class="list-group-item "><input type="checkbox" ng-checked="storeDetailCtrl.Store.kongapay_account_id != null"> KongaPay
+                                Registration
+                            </li>
+                            <li class="list-group-item"><input type="checkbox" ng-checked="storeDetailCtrl.Store.verification.bank_account_verified=='1'" > Bank Account Details
+                            </li>
+                            <li class="list-group-item "><input type="checkbox" ng-checked="storeDetailCtrl.Store.verification.phone_verified=='1'" > Valid ID</li>
+
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-dividered list-group-full col-md-6">
+                            <li class="list-group-item "><input type="checkbox" ng-checked="storeDetailCtrl.Store.verification.phone_verified=='1'" > Valid ID</li>
+                            <li class="list-group-item"><input type="checkbox" ng-checked="storeDetailCtrl.Store.verification.avatar_created=='1'" > Profile Picture</li>
+                            <li class="list-group-item "><input type="checkbox" ng-checked="storeDetailCtrl.Store.v3_access =='1'"> Access V3
+
+                            </li>
+                        </ul>
+                        <ul class="list-group list-group-dividered list-group-full col-md-6">
+                            <li ng-if="storeDetailCtrl.Store.store_product_type == storeDetailCtrl.Definitions.Products.Types.DIGITAL" class="list-group-item ">
+                                <button ng-click="storeDetailCtrl.waiveSecurityFee()" ng-if="storeDetailCtrl.can_waive_secrity_fee && storeDetailCtrl.merchantPaidService.indexOf(storeDetailCtrl.Definitions.PaidService.M_COMMERCE_SERVICE) < 0" class="btn btn-sm btn-warning">
+                                    <i class="icon wb-check"></i>
+                                    Waive Security Deposit</button>
+                                <button disabled ng-disabled ng-if="storeDetailCtrl.merchantPaidService.indexOf(storeDetailCtrl.Definitions.PaidService.M_COMMERCE_SERVICE) > -1" class="btn btn-sm btn-success disabled">
+                                    <i class="icon wb-check"></i>
+                                    Security Deposit Paid</button>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 class="panel-title">Vacation
+                    <span ng-class="{'label-warning' : storeDetailCtrl.Store.on_vacation == '1', 'label-primary' : storeDetailCtrl.Store.on_vacation == '0' }" class="label label-primary">
+                        [[storeDetailCtrl.Store.on_vacation == '1' ? '' : 'Not']] On Vacation <span ng-if="storeDetailCtrl.Store.vacation_start_date != null && storeDetailCtrl.Store.vacation_end_date != null">[[storeDetailCtrl.Store.vacation_start_date]] - [[storeDetailCtrl.Store.vacation_end_date]]</span></span>
+                        </h3>
+                        <label class="col-md-6 "><input type="radio" name="vacation" ng-checked="storeDetailCtrl.Store.on_vacation == '1'"> On Vacation
+                        </label>
+                        <label class="col-md-6 "><input type="radio" name="vacation" ng-checked="storeDetailCtrl.Store.on_vacation == '0'"> Not On Vacation</label>
+                        <br/>
+                        <br/>
+                        <h4 class="margin-top-15 font-weight-400">Reset Password</h4>
+                        <a href="#" class="btn btn-primary btn-outline">Click To Reset Password</a>
+                    </div>
+                    <div class="col-md-6">
+
+                        <h4 class="margin-top-15 font-weight-400">Subscription History <span class="label label label-success">Gold</span></h4>
+                        <div class="btn-group pull-right " role="group">
+                            <button type="button" class="btn btn-success dropdown-toggle" id="" data-toggle="dropdown" aria-expanded="false">
+                                Actions
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="" role="menu">
+                                <li role="presentation"><a href="" role="menuitem" ng-click="storeDetailCtrl.giveStoreFreeSubscription()">Give Free Subscription</a></li>
+                                <li role="presentation"><a href="" role="menuitem" ng-click="storeDetailCtrl.registerSubscription()">Register Subscription payment</a></li>
+                                <li role="presentation"><a href="" role="menuitem" ng-click="storeDetailCtrl.updateKpayAccess('enable')">Enable KongaPay Access</a></li>
+                                <li role="presentation"><a href="" role="menuitem" ng-click="storeDetailCtrl.updateKpayAccess('disable')">Disable KongaPay Access</a></li>
+                            </ul>
+                        </div>
+                        <ul class="list-group list-group-dividered list-group-full col-md-12">
+                            <li class="list-group-item "> <strong>Gold Plan (Jun 12 2016 )</strong></li>
+                            <li class="list-group-item "> Sliver Plan  (May 12 2016 - Jun 10 2016 )</li>
+                            <li class="list-group-item "> <a href="#">View More</a></li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="panel" ng-if="storeDetailCtrl.merchant_preferred_location.name">
+            <div class="panel-heading">
+
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 class="panel-title">Preferred PickUp Location</h3>
+
+                        <h4 class="margin-top-15 font-weight-400">Name</h4>
+                        <p>[[storeDetailCtrl.merchant_preferred_location.name]]</p>
+                        <h4 class="margin-top-15 font-weight-400">City</h4>
+                        <p>[[storeDetailCtrl.merchant_preferred_location.city]]</p>
+
+                        <label class="margin-top-15 font-weight-400 "><input type="checkbox" name="status" ng-checked="storeDetailCtrl.merchant_preferred_location.is_active == '1'">Active
+                        </label>
+                    </div>
+                    <div class="col-md-6 margin-top-15 ">
+                        <br/>
+                        <br/>
+                        <h4 class="margin-top-15 font-weight-400">Address</h4>
+                        <ul class="list-group list-group-dividered list-group-full col-md-12">
+                            <li class="list-group-item "> [[storeDetailCtrl.merchant_preferred_location.address]]</li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Panel -->
+        <div class="panel">
+            <div class="panel-body nav-tabs-animate nav-tabs-horizontal">
+                <div class="row">
+                    <div class="col-md-12 ">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4 class="margin-top-15 font-weight-400">Store Details <span class="label label label-warning"></span></h4>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">Store Name</label>
+                                            <input type="text" class="form-control" ng-model="storeDetailCtrl.Store.shop_name" placeholder="store name">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label">Primary Category</label>
+                                            <select class="form-control" disabled>
+                                                <option>Fashion</option>
+                                                <option>Home</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">Classification</label>
+                                            <select ng-model="storeDetailCtrl.Store.classification_id" class="form-control">
+                                                <option value="1">Classic</option>
+                                                <option value="2">Classic Plus</option>
+                                                <option value="3">Special</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label">Description</label>
+                                                <textarea ng-model="storeDetailCtrl.Store.shop_description" class="form-control" placeholder="Store Description">[[storeDetailCtrl.Store.shop_description]]
+                                                </textarea>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 ">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4 class="margin-top-15 font-weight-400">Owner Contact Details </h4>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group ">
+                                            <label class="control-label">Title</label>
+                                            <select ng-model="storeDetailCtrl.Store.title" class="form-control">
+                                                <option value="Mr">Mr</option>
+                                                <option value="Mrs">Mrs</option>
+                                                <option value="Miss">Miss</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label">First Name</label>
+                                            <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.firstname" placeholder="">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label">Last Name</label>
+                                            <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.lastname" placeholder="">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label">Email</label>
+                                            <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.email" placeholder="">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label">Primary Phone</label>
+                                            <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.mobile_number" placeholder="">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label">Secondary Phone</label>
+                                            <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.social_number" placeholder="">
+                                        </div>
+
+                                        <div class="form-group" ng-if="storeDetailCtrl.Store.access_kpay = 1">
+                                            <label class="control-label">KongaPay Payout Phone Number</label>
+                                            <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.kongapay_account_id" placeholder="">
+                                        </div>
+                                    </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label">Address</label>
+                                        <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.street" placeholder="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label">Landmark</label>
+                                        <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.landmark" placeholder="">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label">Local Govt. Area</label>
+                                        <select ng-model="storeDetailCtrl.Store.lga" class="form-control" disabled>
+                                            <option>Agege</option>
+                                            <option>Ikeja</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label">City</label>
+                                        <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.city" placeholder="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label">State</label>
+                                        <select ng-model="storeDetailCtrl.Store.state" class="form-control" disabled>
+                                            <option>Lagos</option>
+                                            <option>Osun</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label">Country</label>
+                                        <input type="text" class="form-control"  ng-model="storeDetailCtrl.Store.country" placeholder="" disabled>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 ">
+                        <input class="btn btn-success"  ng-click="storeDetailCtrl.updateMerchantDetails()" type="button" value="Save Changes">
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="panel">
+                <div class="panel panel-bordered animation-scale-up" style="animation-fill-mode: backwards; animation-duration: 250ms; animation-delay: 0ms;width: 95%;margin-left: auto;margin-right: auto">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Product Importation</h3>
+                    </div>
+                    <div class="panel-body">
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-6" style="padding-left: 0;">
+                                    <div class="form-group">
+                                        <label class="control-label">Fulfilment Type</label>
+                                        <select ng-model="storeDetailCtrl.ImportDefaultOptions.fulfilment_type" class="form-control"
+                                                ng-options="type.name for type in storeDetailCtrl.Definitions.Products.FormFields.FulfilmentTypes track by type.name"></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label">Web Store</label>
+                                        <select ng-model="storeDetailCtrl.ImportDefaultOptions.web_store" class="form-control"
+                                                ng-options="store.name for store in storeDetailCtrl.Definitions.WebStores.web_stores track by store.name"></select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label">Product Status</label>
+                                        <select ng-model="storeDetailCtrl.ImportDefaultOptions.status" class="form-control"
+                                                ng-options="status.name for status in storeDetailCtrl.Definitions.Products.FormFields.Status track by status.name"></select>
+                                    </div>
+                                    <div>
+                                        <ul class="list-group list-group-full col-md-6">
+                                            <li class="list-group-item "><input type="checkbox" ng-model="storeDetailCtrl.ImportDefaultOptions.sync" > Sync to Magento</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pull-left col-md-2" style="padding-left: 0; margin-bottom: 1rem;">
+                            <button  style="width:100%" type="button" class="btn btn-primary" ng-click="storeDetailCtrl.bulkProductCreate()" >Import Products</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        <!-- End Panel -->
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,29 @@
+# Web-app specific override file. The "docker-compose up -d" command will, by default, find and run the
+# docker-compose.yml file and create those services.
+# However, to also create and run this service in the background (for API testing) you must run:
+#
+# docker-compose -f docker-compose.yml -f docker-compose.web_app.yml up -d
+version: '3'
+services:
+  admin_app:
+      build: .
+      # Expose the internal 8080 port, but do not specify host port mapping. Docker will map it as it pleases and
+          # prevent clashes to existing ports.
+      ports:
+          - 80
+          - 443
+       networks:
+            - main-network
+      # Set the default environment variables when we run it via compose.
+      env_file:
+          - ./.env
+
+      # Map the exposed folder volumes to the directories within our repos.
+      volumes:
+          - .:/var/www
+          - ./docker_logs/shq_admin:/var/log/applications/shq_admin
+
+
+
+
+

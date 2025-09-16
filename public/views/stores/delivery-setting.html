@@ -1,0 +1,221 @@
+<span ng-controller="DeliverySettingsController as deliveryCtrl">
+<div ng-include="'/views/stores/store-sidenav.html'" class="page-aside" ng-controller="DeliverySettingsController as storeDetailCtrl"></div>
+<div class="page-main" ng-show="deliveryCtrl.Store.shop_name != null" >
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left"> <h1 class="page-title "> [[deliveryCtrl.Store.shop_name]]
+        </h1></span>
+        <span class="pull-left store-status">
+            Status: <strong>
+            <span ng-if="deliveryCtrl.Store.status==0">Closed</span>
+            <span ng-if="deliveryCtrl.Store.status==1">Open</span>
+            <span ng-if="deliveryCtrl.Store.status==2">Suspended</span>
+            <span ng-if="deliveryCtrl.Store.status==3">Vacation</span>
+        </strong> | Date Created: <strong>[[deliveryCtrl.Store.registered_at]] <!--(2 years ago)-->
+        </strong> | ID: <strong>[[deliveryCtrl.Store.merchant_id]]</strong> </span>
+
+        <div class="example example-buttons" style="margin-bottom: 0; margin-top: 0">
+
+
+            <div class="btn-group pull-right " role="group">
+                <button type="button" class="btn btn-success dropdown-toggle" id="" data-toggle="dropdown" aria-expanded="false">
+                    Contact Store
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="" role="menu">
+                    <li role="presentation"><a href="javascript:void(0)" role="menuitem">Messages Seller</a></li>
+                    <li role="presentation"><a href="javascript:void(0)" role="menuitem">View Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="btn-group pull-right " role="group">
+                <button type="button" class="btn btn-outline btn-primary dropdown-toggle" id="" data-toggle="dropdown" aria-expanded="false">
+                    View Store
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="exampleIconDropdown2" role="menu">
+                    <li role="presentation"><a  target="_blank" href="//konga.com/[[deliveryCtrl.Store.shop_url]]" role="menuitem">View On Konga.com</a></li>
+                    <li role="presentation"><a href="javascript:void(0)" role="menuitem">View as Store Admin (SHQ)</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="page-content">
+    <div ng-show="deliveryCtrl.store_rates.rates == null" style="text-align: center; width: 100%; padding-top: 25%;">
+        Loading Delivery Settings... <br/>
+        <div class="loader-default loader vertical-align-middle" data-type="default"></div>
+    </div>
+    <!-- Panel -->
+    <div class="panel" ng-show="deliveryCtrl.store_rates.rates != null">
+        <div class="panel-body ">
+            <div class="row">
+                <div class="col-md-12"><h4>Delivery Charge Settings</h4></div>
+                <div class="col-md-6">
+                    <table class="table table-bordered">
+
+                        <thead>
+                        <th>Options</th>
+                        <th>Available Options For Store</th>
+                        <th>Store Currently Uses</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+
+                            <td>
+                                Konga Delivery Rates
+                            </td>
+                            <td>
+                                <input type="checkbox" checked="checked" disabled data-plugin="switchery">
+                            </td>
+                            <td>
+                                <input type="radio"  ng-model="deliveryCtrl.store_rates.merchant_info.is_custom_rate" value="0">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Free Shipping
+                            </td>
+                            <td>
+                                <input type="checkbox" checked="checked" disabled data-plugin="switchery">
+                            </td>
+                            <td>
+                                <input type="checkbox"  ng-model="deliveryCtrl.store_rates.merchant_info.has_free_shipping_badge" ng-true-value="'1'" ng-false-value="'0'">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Custom Rates
+                            </td>
+                            <td>
+                                <input type="checkbox"   ng-model="deliveryCtrl.store_rates.can_customize" ng-true-value="'1'" ng-false-value="'0'">
+                            </td>
+                            <td>
+                                <input type="radio"  ng-model="deliveryCtrl.store_rates.merchant_info.is_custom_rate" value="1">
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-bordered">
+
+                        <thead>
+                        <th>Payment Options</th>
+                        <th></th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                POD
+                            </td>
+                            <td>
+                                <div class="btn-group pull-right " role="group">
+                                    <button type="button" class="btn btn-info dropdown-toggle" id="" data-toggle="dropdown" aria-expanded="false">
+                                        Actions
+                                        <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="" role="menu">
+                                        <li role="presentation" ng-click="deliveryCtrl.setBulkPOD('enable')" ><a href="" role="menuitem">Enable</a></li>
+                                        <li role="presentation" ng-click="deliveryCtrl.setBulkPOD()"><a href="" role="menuitem">Disable</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="col-md-12 ">
+                    <h4>Delivery Charges</h4>
+                </div>
+                <div class="col-md-12 text-right">
+                    <button class="btn btn-primary" data-target="#modal-1" data-toggle="modal"
+                            ng-click="deliveryCtrl.saveStoreRates()"
+                            type="button">Save Changes</button>
+                </div>
+                <div class="col-md-12">
+                    <div class="panel-group panel-group-continuous" id="exampleAccordionContinuous"
+                         aria-multiselectable="true" role="tablist">
+                        <div ng-repeat="(option_id,delivery_options) in deliveryCtrl.store_rates.rates track by option_id">
+
+                            <div ng-init="deliveryCtrl.store_rates.states[key].rendered=false" class="panel" ng-if="deliveryCtrl.allowed_states[key]" ng-repeat="(key,states) in delivery_options track by key">
+                                <div class="panel-heading" id="exampleHeadingContinuousOne" role="tab">
+                                    <a ng-click="deliveryCtrl.renderZones(key)" class="panel-title" style="cursor: pointer" data-parent="#exampleAccordionContinuous" data-toggle="collapse"
+                                       data-target="#exampleCollapseContinuous[[deliveryCtrl.store_rates.states[key].name | nospaces]]" aria-controls="exampleCollapseContinuousOne"
+                                       aria-expanded="false">
+                                        <h4>[[deliveryCtrl.store_rates.states[key].name]] <i class="fa fa-trash pull-right del-state" ng-click="deliveryCtrl.removeDeliveryState(key)"></i></h4>
+                                    </a>
+                                </div>
+                                <div class="panel-collapse "  ng-class="{'collapse':deliveryCtrl.store_rates.states[key].rendered == false}" id="exampleCollapseContinuous[[deliveryCtrl.store_rates.states[key].name| nospaces]] "
+                                     aria-labelledby="exampleHeadingContinuousOne"
+                                     role="tabpanel">
+                                    <div ng-if="deliveryCtrl.store_rates.states[key].rendered == true" class="panel-body" ng-repeat="(zone,zones) in deliveryCtrl.store_rates.rates[option_id][key] track by zone">
+                                        <h5 class="col-md-12 margin-top-20">
+                                            <input type="checkbox" ng-change="deliveryCtrl.toggleDeliveryZone(zone)" ng-model="deliveryCtrl.allowed_zones[zone]"> [[deliveryCtrl.store_rates.zones[zone].name]]
+                                            <div class="pull-right">
+                                                <input type="checkbox" ng-model="deliveryCtrl.store_rates.zone_setting[zone].free_shipping" ng-true-value="'1'" ng-false-value="'0'"> Free Shipping
+                                                <input type="checkbox" ng-model="deliveryCtrl.store_rates.zone_setting[zone].pay_on_delivery" ng-true-value="'1'" ng-false-value="'0'"> Pay On Delivery
+                                            </div>
+                                            <br/>
+                                        </h5>
+                                        <div class="col-md-6" ng-repeat="(key,charge_types) in zones track by key">
+                                            <table class="table delivery-charge">
+                                                <thead>
+                                                <th width="60%">
+                                                    <strong>[[deliveryCtrl.store_rates.charge_types[key].name]]</strong>
+                                                </th>
+                                                <th class="text-right" ng-repeat="(key,payment_option) in deliveryCtrl.store_rates.payment_options track by key">
+                                                    <small>[[payment_option.name]]</small>
+                                                </th>
+                                                </thead>
+                                                <tbody>
+                                                <tr ng-repeat="(key,weight_band) in charge_types track by key">
+                                                    <td ng-if="deliveryCtrl.store_rates.weight_bands[key].to">
+                                                        [[deliveryCtrl.store_rates.weight_bands[key].from]] Kg - [[deliveryCtrl.store_rates.weight_bands[key].to]] Kg
+                                                    </td>
+                                                    <td ng-if="!deliveryCtrl.store_rates.weight_bands[key].to">
+                                                        > [[deliveryCtrl.store_rates.weight_bands[key].from]] Kg
+                                                    </td>
+                                                    <td ng-repeat="(key,payment_type) in weight_band track by key">
+                                                        <input ng-disabled="true" ng-if="deliveryCtrl.store_rates.zone_setting[zone].free_shipping=='1' || deliveryCtrl.store_rates.merchant_info.has_free_shipping_badge == '1' " type="text" value="0">
+                                                        <input ng-disabled= "deliveryCtrl.store_rates.merchant_info.is_custom_rate=='0'" ng-if="deliveryCtrl.store_rates.zone_setting[zone].free_shipping=='0' && deliveryCtrl.store_rates.merchant_info.has_free_shipping_badge == '0'" type="text" ng-model="payment_type.price">
+
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 text-right form-group">
+                            <div class="col-md-8">
+                            <select class="form-control" ng-if="deliveryCtrl.allowed_states_count < 37 && deliveryCtrl.show_add_state" ng-change="deliveryCtrl.addDeliveryState()" ng-model="deliveryCtrl.add_state_value">
+                                <option ng-if="!deliveryCtrl.allowed_states[state.entity_id]" value="[[state.entity_id]]" ng-repeat="state in deliveryCtrl.store_rates.states">
+                                    [[state.name]]
+                                </option>
+                            </select>
+                            </div>
+                            <div class="col-md-4">
+                            <a href="#" ng-if="deliveryCtrl.allowed_states_count < 37" class="btn btn-outline btn-primary " ng-click="deliveryCtrl.showAddState()">Add A State</a>
+                            </div>
+                        </div>
+                        <br/><br/><br/>
+
+                        <div class="col-md-12 text-right">
+                            <button class="btn btn-primary" data-target="#modal-1" data-toggle="modal" ng-click="deliveryCtrl.saveStoreRates()"
+                                    type="button">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- End Example Continuous Accordion -->
+        </div>
+        <!-- End Panel -->
+    </div>
+</div>
+</div>
+</span>

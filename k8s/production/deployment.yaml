@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shqadmin
+  labels:
+    app: shqadmin
+spec:
+  selector:
+    matchLabels:
+      app: shqadmin
+  #replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  revisionHistoryLimit: 5
+  template:
+    metadata:
+      labels:
+        app: shqadmin
+    spec:
+      nodeSelector:
+        kubernetes.azure.com/agentpool: frontlarge
+      containers:
+      - image: acrkongaproduction.azurecr.io/shqadmin:61308
+        name: shqadmin
+        ports:
+          - containerPort: 80
+            protocol: TCP
+            name: http
+          - containerPort: 443
+            protocol: TCP
+            name: https
+        readinessProbe:
+          httpGet:
+            path: /status
+            port: 80
+          periodSeconds: 60
+        env:
+          - name: APPLICATION_ENV
+            value: "production"
+          - name: oauth_client_id
+            valueFrom:
+              secretKeyRef:
+                name: shqadmin-secret
+                key: oauth_client_id
+          - name: oauth_client_secret
+            valueFrom:
+              secretKeyRef:
+                name: shqadmin-secret
+                key: oauth_client_secret
+          - name: REDIS_SERVER
+            value: "shqadmin-redis"
+          - name: REDIS_PORT
+            value: "6379"
+          - name: DOMAIN
+            value: "shqadmin.igbimo.com"
+          - name: BASE_URL
+            value: "https://shq.konga.com"
+          - name: AUTH_URL
+            value: "https://auth.igbimo.com/"
+          - name: SHQMW_BASE_URL
+            value: "https://sellerhqmw.igbimo.com"
+          - name: LogPath
+            value: "/var/log/applications/shq_admin"
+          - name: GRAPHQL_URL
+            value: "http://shq-admin-api.igbimo.com/v1/graphql"
+          - name: GOOGLE_CLIENT_ID
+            valueFrom:
+              secretKeyRef:
+                name: shqadmin-secret
+                key: google-client-id
+          - name: GOOGLE_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: shqadmin-secret
+                key: google-client-secret
+          - name: GOOGLE_REDIRECT_URL
+            valueFrom:
+              secretKeyRef:
+                name: shqadmin-secret
+                key: google-redirect-url

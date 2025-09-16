@@ -1,0 +1,60 @@
+
+<div class="page-header">
+    <h1 class="page-title font-size-26 font-weight-100 pull-left">B2B Orders</h1>
+
+    <suggestive-search applicable-filters="b2bCtrl.suggestiveFilterKeys" query="b2bCtrl.query" on-enter-hit="b2bCtrl.onEnterHit(data, true)"></suggestive-search>
+    <div class="clearfix"></div>
+</div>
+<div class="page-main" >
+
+    <div class="page-content">
+        <div class="panel">
+            <div class="panel-body container-fluid">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="nav-tabs-horizontal">
+                            <ul class="nav nav-tabs nav-tabs-line" data-plugin="nav-tabs" role="tablist" style=" margin-bottom: 25px">
+                                <li role="presentation" class="btn [[b2bCtrl.styling.orderBtn]]" ng-click="b2bCtrl.loadContent('orders')" >
+                                    <a style="cursor: pointer; color: [[b2bCtrl.styling.orderColor]]; border: 0" >B2B Orders</a>
+                                </li>
+                                <li role="presentation" class="btn [[b2bCtrl.styling.shipmentBtn]]" ng-click="b2bCtrl.loadContent('shipment')">
+                                    <a style="cursor: pointer; color: [[b2bCtrl.styling.shipmentColor]]; border: 0" >Shipment</a>
+                                </li>
+                            </ul>
+                            <div class="dataTables_paginate paging_simple_numbers pull-right" id="DataTables_Table_0_paginate">
+                                <ul class="pagination pull-right" style="margin: auto">
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- filter -->
+                <orders-filter query="" on-filter-click="b2bCtrl.onFilterClick(data)"></orders-filter>
+
+                <!-- table -->
+                <div class="row row-lg">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <span ng-if="b2bCtrl.view == 'shipment'" ng-include="'/views/b2b/includes/shipment.html'"></span>
+                            <span ng-if="b2bCtrl.view == 'orders'" ng-include="'/views/b2b/includes/orders.html'"></span>
+                            <!--<table class="table table-hover table-striped">-->
+                                <!--<thead>-->
+                                <!--<tr>-->
+                                    <!--<th ng-repeat="header in b2bCtrl.tableHeaders">[[header]]</th>-->
+                                <!--</tr>-->
+                                <!--</thead>-->
+                                <!--<tbody>-->
+                                <!--<tr ng-repeat="order in b2bCtrl.orders track by order.order_number">-->
+                                    <!--<td ng-repeat="head in b2bCtrl.tableHeaders">[[orderhead]]]</td>-->
+                                <!--</tbody>-->
+                            <!--</table>-->
+                        </div>
+                    </div>
+                    <div class="clearfix visible-md-block visible-lg-block"></div>
+                </div>
+            </div>
+        </div>
+    </div>

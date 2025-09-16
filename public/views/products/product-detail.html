@@ -1,0 +1,223 @@
+<div ng-include="'/views/products/product-detail-sidenav.html'" class="page-aside"></div>
+<div class="page-main">
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title ">
+                [[productDetailCtrl.ProductParentInfo.name]]
+            </h1>
+
+        </span>
+        <span class="pull-left store-status">
+            <strong>Product SKU: [[productDetailCtrl.ProductParentInfo.sku]] </strong>
+        </span>
+
+        <div class="example example-buttons" style="margin-bottom: 0; margin-top: 0">
+
+            <div class="btn-group pull-right " role="group">
+                <button type="button" class="btn btn-outline  btn-dark dropdown-toggle" id="exampleIconDropdown2"
+                        data-toggle="dropdown" aria-expanded="false">
+                    Product Status:
+                    <span style="text-transform: capitalize" class="label label-primary big-label" ng-if="productDetailCtrl.ProductParentInfo.status == 'enabled'">[[productDetailCtrl.ProductParentInfo.status]]</span>
+                    <span style="text-transform: capitalize" class="label label-danger big-label" ng-if="productDetailCtrl.ProductParentInfo.status == 'disabled'">[[productDetailCtrl.ProductParentInfo.status]]</span>
+                    <span style="text-transform: capitalize" class="label label-info big-label" ng-if="productDetailCtrl.ProductParentInfo.status == 'pending'">[[productDetailCtrl.ProductParentInfo.status]]</span>
+                    <span style="text-transform: capitalize" class="label label-warning big-label" ng-if="['enabled', 'disabled', 'pending'].indexOf(productDetailCtrl.ProductParentInfo.status) < 0">[[productDetailCtrl.ProductParentInfo.status]]</span>
+
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="page-content">
+        <!-- Panel -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div class="ribbon ribbon-clip ribbon-primary">
+                            <span class="ribbon-inner" ng-click="productDetailCtrl.showFulfilmentOption(productDetailCtrl.ProductParentInfo)">Fulfilment Type:  <strong><span ng-bind="productDetailCtrl.getFulfilmentType()"></span></strong></span>
+                        </div>
+                        <p>&nbsp;</p>
+                        <p>&nbsp;</p>
+                    </div>
+                    <div class="panel-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <ul class="list-group list-group-dividered list-group-full">
+                                    <li class="list-group-item">Category: <strong>[[productDetailCtrl.ProductParentInfo.categories]]</strong></li>
+                                    <li class="list-group-item">Last Edited By: <strong>[[productDetailCtrl.ProductParentInfo.approved_by.edited_by]]</strong></li>
+                                    <li class="list-group-item">Last Updated Date: <strong>[[productDetailCtrl.ProductParentInfo.last_updated_date]]</strong></li>
+                                    <li class="list-group-item">Fields Changed: <strong>[[productDetailCtrl.ProductParentInfo.approved_by.changes]]</strong></li>
+                                    <li class="list-group-item">Brand: <strong>[[productDetailCtrl.ProductParentInfo.brand]]</strong></li>
+                                    <li class="list-group-item">Created At: <strong>[[productDetailCtrl.ProductParentInfo.created_at]]</strong></li>
+                                    <li ng-if="productDetailCtrl.ProductParentInfo.applicable_commission" class="list-group-item">Commission: <strong>[[productDetailCtrl.ProductParentInfo.applicable_commission.value]]%  ([[productDetailCtrl.ProductParentInfo.applicable_commission.type]] level)</strong></li>
+                               </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Product Prices</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-dividered list-group-full">
+                                        <li class="list-group-item">Price: <h1><span ng-bind-html="productDetailCtrl.ProductParentInfo.price | number:2 | NairaSymbol"></span><small> +VAT</small></h1></li>
+                                        <li class="list-group-item">Quantity: <strong>[[productDetailCtrl.ProductParentInfo.qty]]</strong></li>
+                                        <li class="list-group-item">Return Policy: <strong>[[productDetailCtrl.ProductParentInfo.return_policy]]</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-dividered list-group-full">
+                                        <li class="list-group-item">Special Price: <h1><span ng-bind-html="productDetailCtrl.ProductParentInfo.special_price | number:2 | NairaSymbol"></span></h1></li>
+                                        <li class="list-group-item">Weight: <strong>[[productDetailCtrl.ProductParentInfo.weight]]Kg</strong></li>
+                                        <li class="list-group-item">Accepted Payment: <strong>KongaPay, Konga Wallet, ATM/Debit Card</strong></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="panel" style="">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Product Description</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="container-fluid product-description-container text-break">
+                            <span ng-bind-html="productDetailCtrl.renderAsTrusted(productDetailCtrl.ProductParentInfo.description)"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel" ng-if="productDetailCtrl.ProductParentInfo.attributes.length > 0">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Product Attributes</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <ul class="list-group list-group-dividered list-group-full">
+                                    <li ng-if="attribute.attribute != 'konga_fulfilment_type'" ng-repeat="attribute in productDetailCtrl.ProductParentInfo.attributes" style="text-transform: capitalize" class="list-group-item text-break">[[attribute.attribute]]: <strong>[[attribute.value]]</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel" ng-if="productDetailCtrl.isConfig()" style="width: 690px;">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Product Variants</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="example">
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>SKU</th>
+                                                <th>Unit Price</th>
+                                                <th>Special Price</th>
+                                                <th style="text-transform: capitalize" ng-repeat="attribute_header in productDetailCtrl.ExtractedAttributesHeaders">[[attribute_header]]</th>
+                                                <th>Qty</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-repeat="simple in productDetailCtrl.ProductSimples track by $index">
+                                                <td>[[($index + 1)]]</td>
+                                                <td><span ng-if="simple.sku==null" class="label label-primary">N/A</span>
+                                                    <span ng-if="simple.sku!=null" class="label label-primary">[[simple.sku]]</span>
+                                                </td>
+
+                                                <td><span ng-bind-html="simple.price | number:2 | NairaSymbol"></span></td>
+                                                <td><span ng-bind-html="simple.special_price | number:2 | NairaSymbol"></span></td>
+                                                <td ng-if="productDetailCtrl.shouldRenderValue(attribute_value.attribute)" style="text-transform: capitalize" ng-repeat="attribute_value in simple.attribute">[[attribute_value.value]]</td>
+                                                <td>[[simple.qty]]</td>
+                                                <td>
+                                                    <span class="label label-primary" ng-if="simple.status == 'enabled'">[[simple.status]]</span>
+                                                    <span class="label label-danger" ng-if="simple.status == 'disabled'">[[simple.status]]</span>
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-icon btn-default btn-outline"><i class="icon wb-pencil" aria-hidden="true"></i></button>
+                                                    <button type="button" ng-click="productDetailCtrl.editProductVariant(simple)" class="btn btn-icon btn-danger btn-outline"><i class="icon wb-close" aria-hidden="true"></i></button>
+                                                </td>
+                                            </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel" ng-if="productDetailCtrl.isConfig() && productDetailCtrl.OtherGeneralConfigAttributes.length > 0" style="width: 690px;">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Product Attributes</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <ul class="list-group list-group-dividered list-group-full">
+                                    <li ng-if="attribute.value.trim().length > 0 && productDetailCtrl.removedAttributes.indexOf(attribute.attribute) < 0" ng-repeat="attribute in productDetailCtrl.OtherGeneralConfigAttributes" style="text-transform: capitalize" class="list-group-item">[[attribute.attribute]]: <strong>[[attribute.value]]</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel" style="">
+                    <div class="panel-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <button ng-if="['pending'].indexOf(productDetailCtrl.ProductParentInfo.status) >= 0" class="btn btn-raised btn-success">Approve</button>
+                                <button ng-if="['pending'].indexOf(productDetailCtrl.ProductParentInfo.status) >= 0" class="btn btn-raised  btn-outline btn-success">Edit</button>
+                                <button ng-if="['pending'].indexOf(productDetailCtrl.ProductParentInfo.status) >= 0"  class="btn btn-raised btn-danger">Reject</button>
+                                <button ng-if="['disabled'].indexOf(productDetailCtrl.ProductParentInfo.status) >= 0"  class="btn btn-raised btn-info ">Enable</button>
+                                <button ng-if="['enabled'].indexOf(productDetailCtrl.ProductParentInfo.status) >= 0"  class="btn btn-raised btn-danger btn-outline">Disable</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div  class="col-md-6">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Product Images</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <img style="border: solid 1px #c5c9c8;" width="100%" ng-src="[[productDetailCtrl.primary_image]]" ng-model="productDetailCtrl.primary_image"/>
+                                    <p>&nbsp;</p>
+                                    <button ng-click="productDetailCtrl.updateMainImage()" class="btn btn-sm btn-info pull-right" ng-if="productDetailCtrl.primary_image_altered">Save</button>
+                                </div>
+                                <div class="col-md-12" style="">
+                                    <div id="image-list" sortable-list class="profile-brief" on-list-sorted="productDetailCtrl.onListSorted(data)">
+                                        <img style="width: 150px; height: 150px;margin-top: 5px; margin-right: 5px; cursor: pointer; border: solid 1px #c5c9c8"
+                                             ng-repeat="image in productDetailCtrl.ProductImages track by $index" class="profile-uploaded" ng-src="[[image.image_name]]"
+                                             ng-click="productDetailCtrl.setPrimaryImage(image)">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div>
+</div>

@@ -1,0 +1,92 @@
+<div class="page-header">
+    <h1 class="page-title font-size-26 font-weight-100">
+        Invoice Summary
+        <span class="pull-right store-status">
+        <span ng-if="vm.invoice.status==1" class="label label-default">CANCELED</span>
+        <span ng-if="vm.invoice.status==2" class="label label-info">INVOICED</span>
+        <span ng-if="vm.invoice.status==3" class="label label-success">PAID</span>
+        <span ng-if="vm.invoice.status==4" class="label label-danger">OVERDUE</span>
+    </span>
+    </h1>
+
+</div>
+<div class="page-content container-fluid">
+    <div class="panel">
+        <div class="panel-body container-fluid">
+            <div class="row ">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label for="">Invoice Number</label>
+                            <div><strong> [[vm.invoice.reference]] </strong></div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="">Invoice Date</label>
+                            <div><strong> [[vm.invoice.date_to_invoice]]</strong></div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="">Due Date</label>
+                            <div><strong> [[vm.invoice.due_date]]</strong></div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="">Amount Due</label>
+                            <div><strong> ₦[[vm.invoice.amount | number:2]]</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="panel" ng-if="vm.invoice.status==1" >
+        <div class="panel-body container-fluid">
+            <div class="row ">
+                <div class="col-md-12">
+                    <div class="row">
+
+                        <div class="col-md-3">
+                            <label for="">Cancellation Reason</label>
+                            <div><strong> [[vm.invoice.description == null ? 'No reason provided' : vm.invoice.description]]</strong></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-body container-fluid">
+
+            <div class="row">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>DATE</th>
+                        <th>DESCRIPTION</th>
+                        <th>ORDER PRICE</th>
+                        <th>AMOUNT DUE</th>
+                        <th ng-if="vm.can_edit_invoice">ACTION</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="invoice in vm.invoice.order_invoices">
+                        <td>[[invoice.date_invoiced]]</td>
+                        <td>[[invoice.description]]</td>
+                        <td>[[invoice.subtotal | isNumber:'N/A']]</td>
+                        <td>₦[[invoice.amount | number:2]]</td>
+                        <td ng-if="vm.can_edit_invoice">
+                            <button class="btn btn-xs btn-danger" ng-click="vm.removeInvoiceItem(invoice.entity_id)">Remove</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div>
+                    <p>
+                        <div style="text-align: right;padding-right: 50px;margin-top: 56px;"><h3>Grand Total : ₦[[vm.invoice.amount | number:2]]</h3></div>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

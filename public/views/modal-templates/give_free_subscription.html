@@ -1,0 +1,47 @@
+<div class="alert dark alert-danger alert-dismissible" role="alert"  ng-if="$ctrl.cardData.mscope.error != ''">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+    </button>
+    [[$ctrl.cardData.mscope.error]]
+</div>
+<div class="form-group">
+    <label for="">Paid Service group</label>
+    <select   class="form-control"  ng-model="$ctrl.cardData.mscope.give_subscription.paid_service_group_id" ng-change="$ctrl.cardData.mscope.getGroupServices($ctrl.cardData.mscope.give_subscription.paid_service_group_id)"  >
+        <option value="[[group.id]]"   ng-repeat="group in $ctrl.cardData.mscope.groups">[[group.name]]</option>
+    </select>
+</div>
+
+<div class="form-group" ng-if="$ctrl.cardData.mscope.selectedServicePaidServices.length > 0">
+    <label for="">Paid Service Plan</label>
+    <select   class="form-control"  ng-model="$ctrl.cardData.mscope.give_subscription.paid_service_id" >
+        <option value="[[service.id]]"   ng-repeat="service in $ctrl.cardData.mscope.selectedServicePaidServices">[[service.name]]</option>
+    </select>
+</div>
+
+<div class="form-group" ng-if="$ctrl.cardData.mscope.selectedServicePaidServices.length > 0">
+    <label for="">No of Cycles:
+        <span ng-if="$ctrl.cardData.mscope.eq_days == 0">This is a one time payment service, so it defaults to 1 cycle</span>
+        <input type="number"   ng-model="$ctrl.cardData.mscope.give_subscription.cycles"  class="form-control" >
+    </label>
+    <label for="" ng-if="$ctrl.cardData.mscope.give_subscription.cycles">No of Days:
+        <input type="number"    value="[[$ctrl.cardData.mscope.eq_days]]"  class="form-control" readonly>
+    </label>
+</div>
+
+<div class="form-group" ng-if="$ctrl.cardData.mscope.give_subscription.amount">
+    <label for="">Amount:
+        <input type="number"    value="[[$ctrl.cardData.mscope.give_subscription.amount]]"  class="form-control" readonly>
+    </label>
+</div>
+
+<div class="form-group" >
+    <label for=""> Additional_info:
+    </label>
+    <textarea  ng-model="$ctrl.cardData.mscope.give_subscription.additional_info" class="form-control"></textarea>
+</div>
+
+<div class="form-group">
+    <label for=""> Comment:
+    </label>
+    <textarea ng-model="$ctrl.cardData.mscope.give_subscription.comment"  class="form-control"></textarea>
+</div>

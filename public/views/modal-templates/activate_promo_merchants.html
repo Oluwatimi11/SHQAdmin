@@ -1,0 +1,6 @@
+<div class="panel">
+    <select class="form-control" name="promo-list">
+        <option value="">---Please Select---</option>
+        <option value="[[promo.entity_id]]" ng-repeat="promo in $ctrl.cardData.mscope.all_promos">[[promo.name]]</option>
+    </select>
+</div>

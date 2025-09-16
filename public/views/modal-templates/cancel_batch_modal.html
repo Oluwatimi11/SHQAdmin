@@ -1,0 +1,47 @@
+<div class="panel panel-bordered animation-scale-up" style="animation-fill-mode: backwards; animation-duration: 250ms; animation-delay: 100ms;">
+    <div class="alert alert-danger" ng-if="$ctrl.cardData.mscope.validation_error != ''">
+        [[$ctrl.cardData.mscope.validation_error]]
+    </div>
+
+    <div class="panel-heading">
+        <h5 class="">
+            <span ng-if="$ctrl.cardData.update_type=='decline'">Please Select a reason for Declining</span>
+            <span ng-if="$ctrl.cardData.update_type=='cancel'">Please Select reason(s) for Cancellation</span>
+            <span ng-if="$ctrl.cardData.mscope.update_reason_required">Please select update reason</span>
+        </h5>
+    </div>
+    <div class="panel-body">
+        <div ng-init= "$ctrl.cardData.mscope.decline_reasons = {'Invalid Products' : false,
+                 'Insufficient Quantity': false, 'Below Warehouse Requirements': false}">
+        </div>
+
+        <div>
+            <div ng-repeat="(key,reason) in $ctrl.cardData.mscope.cancellation_reason | orderBy :key track by key">
+                <label for="">
+                    <input type="checkbox"  ng-model="$ctrl.cardData.mscope.cancellation_reason[key].selected">
+                    [[reason.label]]
+                </label>
+                <div ng-if="$ctrl.cardData.mscope.cancellation_reason[key].text_required == true && $ctrl.cardData.mscope.cancellation_reason[key].selected == true">
+                    <p><strong>Specify Other Reason(s)</strong></p>
+                    <label for="">
+                        <textarea ng-model = "$ctrl.cardData.mscope.cancellation_reason[key].text"></textarea>
+                    </label>
+                </div>
+        </div>
+
+
+    </div>
+    <div ng-if="$ctrl.cardData.update_type=='decline'"  class="form-control" ng-repeat="(option,enabled) in $ctrl.cardData.mscope.decline_reasons">
+
+        <input  type="checkbox" ng-model="$ctrl.cardData.mscope.decline_reasons[option]"/> [[option]]<br>
+    </div>
+
+    <div ng-if="$ctrl.cardData.update_type=='cancel'"  class="form-control" ng-repeat="(option,enabled) in $ctrl.cardData.mscope.cancel_reasons">
+
+        <input  type="checkbox" ng-model="$ctrl.cardData.mscope.cancel_reasons[option]"/> [[option]]<br>
+    </div>
+
+    </div>
+</div>
+
+<strong>This is an irreversible process.</strong>

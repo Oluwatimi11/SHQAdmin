@@ -1,0 +1,128 @@
+
+<div class="row row-lg">
+    <div class="col-md-12 margin-bottom-15">
+        <label class="form-inline margin-top-8 margin-right-20"><h5>Filters</h5></label>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"  data-toggle="dropdown" aria-expanded="true">
+                Plan:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation" ng-repeat=" group in $ctrl.paidServices " >
+
+                    <input ng-model="$ctrl.queryComposition.paid_services[group.id]" ng-true-value="1"  ng-false-value="0" value="1" type="checkbox">
+                    <span  class="label label-success">[[ group.name ]]</span></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Amount:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li class="input-daterange" data-plugin="datepicker">
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.amount['less']" type="text" class="form-control" placeholder="Less than:" name="amount_less">
+                    </div>
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.amount['greater']"  type="text" class="form-control" placeholder="Greater than:" name="amount_greater">
+                    </div>
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.amount['equal']"  type="text" class="form-control" placeholder="Equal to:" name="amount_equal">
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Payment Date:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li class="input-daterange" data-plugin="datepicker">
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.payment_date['from']" type="text" class="form-control" placeholder="From: yyyy-mm-dd" name="start">
+                    </div>
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.payment_date['to']"  type="text" class="form-control" placeholder="To: yyyy-mm-dd" name="end">
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"  data-toggle="dropdown" aria-expanded="true">
+                Mode Of Payment:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation" ng-repeat=" group in $ctrl.paymentModes " >
+                    <input ng-model="$ctrl.queryComposition.payment_modes[group.id]" ng-true-value="1"  ng-false-value="0" type="checkbox">
+                    <span class="label label-success">[[ group.name ]]</span></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Reference:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Ref. Number</li>
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.payment_reference" class="form-control" placeholder="Ref No."></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Duration:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li class="input-daterange" data-plugin="datepicker">
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.duration['from']" type="text" class="form-control" placeholder="From: e.g 20" name="start">
+                    </div>
+                    <div class="input-group">
+                        <input ng-model="$ctrl.queryComposition.duration['to']"  type="text" class="form-control" placeholder="To: e.g 30" name="end">
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Paid By:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Details</li>
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.paid_by" class="form-control" placeholder="Paid By"></li>
+            </ul>
+        </div>
+
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline btn-default dropdown-toggle"   data-toggle="dropdown" aria-expanded="true">
+                Comment:
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby=" " role="menu">
+                <li role="presentation">Enter Comment</li>
+                <li role="presentation"><input type="text" ng-model="$ctrl.queryComposition.comment" class="form-control" placeholder="Comment"></li>
+            </ul>
+        </div>
+
+        <div class="btn btn btn-outline btn-primary" ng-click="$ctrl.resetFilters()">
+            <i class="icon fa-remove"></i>
+            Clear Filters
+        </div>
+
+        <div class="btn  btn-primary" ng-click="$ctrl.applyFilter()">
+            <i class="icon fa-check"></i>
+            Apply Filters
+        </div>
+    </div>
+</div>

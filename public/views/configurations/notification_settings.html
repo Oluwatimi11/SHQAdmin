@@ -1,0 +1,54 @@
+<div ng-include="'/views/configurations/config-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-controller="settingController as vm">
+
+<div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+            <h1 class="page-title "> Notifications Settings</h1>
+        </span>
+    <span class="pull-right">
+            <button ng-click="vm.updateSettings('notifications')" class="btn btn-primary">Save Changes</button>
+        </span>
+</div>
+
+
+<div class="page-content">
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                Settings
+            </h3>
+        </div>
+        <div class="panel-body">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Setting Name</th>
+                    <th>Setting Description</th>
+                    <th>Current Value</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="setting in vm.notificationSettings track by $index">
+                    <td>[[$index +1 ]]</td>
+                    <td>[[setting.name | refactorText:'_']]</td>
+                    <td>[[setting.description]]</td>
+                    <td>
+                        <input type="text" value="[[setting.value]]" ng-model="setting.value" style="width: 50px;text-align: center">
+                    </td>
+                    <td><input  ng-model="setting.status" ng-true-value="'1'" ng-false-value="'0'"  type="checkbox"></td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div ng-if="vm.notificationSettings.length > 20" class="page-footer">
+            <span class="pull-right">
+                    <button ng-click="vm.updateSettings('notifications')" class="btn btn-primary">Save Changes</button>
+            </span>
+    </div>
+</div>
+</div>

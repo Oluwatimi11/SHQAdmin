@@ -1,0 +1,26 @@
+
+<div class="page-aside">
+    <div class="page-aside-inner scrollable is-enabled scrollable-vertical" data-plugin="pageAsideScroll" style="position: relative;">
+        <div data-role="container" class="scrollable-container" style="height: 689px; width: 274px;">
+            <div data-role="content" class="scrollable-content" style="width: 259px;">
+                <section class="page-aside-section">
+                    <div class="list-group">
+                        <span ng-if="productDetailCtrl.entity_id">
+                            <a class="list-group-item" ng-href="/products/detail/[[productDetailCtrl.entity_id]]"><i class="icon wb-grid-4 " aria-hidden="true"></i>Product Detail</a>
+                            <a class="list-group-item" ng-href="/products/detail/[[productDetailCtrl.entity_id]]/settings"><i class="icon wb-list " aria-hidden="true"></i>Settings</a>
+                        </span>
+                        <span ng-if="productSettingCtrl.entity_id">
+                            <a class="list-group-item" ng-href="/products/detail/[[productSettingCtrl.entity_id]]"><i class="icon wb-grid-4 " aria-hidden="true"></i>Product Detail</a>
+                            <a class="list-group-item" ng-href="/products/detail/[[productSettingCtrl.entity_id]]/settings"><i class="icon wb-list " aria-hidden="true"></i>Settings</a>
+                        </span>
+                       
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="scrollable-bar scrollable-bar-vertical is-disabled scrollable-bar-hide" draggable="false">
+            <div class="scrollable-bar-handle"></div>
+        </div>
+    </div>
+
+</div>

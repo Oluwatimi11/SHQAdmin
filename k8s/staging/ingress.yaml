@@ -1,0 +1,10 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: shqadmin
+spec:
+  tls:
+  - secretName: igbimo-tls
+  backend:
+    serviceName: shqadmin
+    servicePort: http

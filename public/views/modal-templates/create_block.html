@@ -1,0 +1,21 @@
+<div class="xpage-content xcontainer-fluid">
+    <div class="xpanel">
+        <div>
+            <div class="xcol-md-10">
+                <div class="form-group">
+                    <label for="block-title">Block Title</label>
+                    <input type="text" ng-model="$ctrl.cardData.mscope.block_title" class="form-control" id="block-title">
+                    <label for="block-desc">Block Description</label>
+                    <textarea type="text" ng-model="$ctrl.cardData.mscope.block_desc" class="form-control" id="block-desc"></textarea>
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" ng-true-value="'active'" ng-false-value="'inactive'" ng-model="$ctrl.cardData.mscope.is_active" class="form-check-input">
+                        Activate Block
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

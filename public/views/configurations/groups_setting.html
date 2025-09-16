@@ -1,0 +1,44 @@
+<div ng-include="'/views/configurations/config-sidenav.html'" class="page-aside"></div>
+<div class="page-main" ng-controller="PaidServiceController as vm">
+
+    <div class="page-header clearfix store-profile-header">
+        <span class="pull-left">
+             <h1 class="page-title "> Group Settings</h1>
+        </span>
+    </div>
+
+    <div class="page-content">
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    Settings
+                </h3>
+            </div>
+            <div class="panel-body">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Group Name</th>
+                        <th>Description</th>
+                        <th>Visibility</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="group in vm.groups track by $index">
+                        <td>[[$index +1 ]]</td>
+                        <td>[[group.name]]</td>
+                        <td ng-bind-html="group.description"></td>
+                        <td><input  ng-model="group.is_visible" ng-true-value="'1'" ng-false-value="'0'"  type="checkbox" disabled></td>
+                        <td><input  ng-model="group.status" ng-true-value="'1'" ng-false-value="'0'"  type="checkbox" disabled></td>
+                        <td> <i class="fa fa-pencil" ng-click="vm.groupActions(vm.modes.edit,group.id)"></i></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
